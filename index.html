@@ -1,0 +1,3806 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="paper" data-lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Pinggir Kasur — onchain | web3 | skate | AI | sleep</title>
+  <meta name="description" content="A creative studio between onchain culture and offline life. From the same edge of the bed: onchain, web3, skate, AI, and sleep as part of the stack." />
+
+  <!-- SPK Production Brand System v02 Typography: Archivo Black & IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js WebGL Engine -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+
+  <style>
+    /* ==========================================================================
+       SPK PRODUCTION BRAND SYSTEM v02 — TOKENS & PRODUCTION RULES
+       - Ink: #0b0b0a
+       - Paper: #efede7
+       - Accent Red: #b23a48 (used sparingly, primarily for the sparkle)
+       - Display: Archivo Black
+       - Utility: IBM Plex Mono
+       - Production Rule: No drop shadows, bevels, gradients, or outlines on wordmark.
+       ========================================================================== */
+    :root,
+    [data-theme="paper"] {
+      --bg-paper: #efede7;
+      --fg-ink: #0b0b0a;
+      --accent-red: #b23a48;
+      --border-hairline: rgba(11, 11, 10, 0.22);
+      --border-strong: #0b0b0a;
+      --muted-ink: rgba(11, 11, 10, 0.65);
+      --invert-bg: #0b0b0a;
+      --invert-fg: #efede7;
+      --sparkle-color: #b23a48;
+    }
+
+    [data-theme="dark"] {
+      --bg-paper: #0b0b0a;
+      --fg-ink: #efede7;
+      --accent-red: #b23a48;
+      --border-hairline: rgba(239, 237, 231, 0.22);
+      --border-strong: #efede7;
+      --muted-ink: rgba(239, 237, 231, 0.66);
+      --invert-bg: #efede7;
+      --invert-fg: #0b0b0a;
+      --sparkle-color: #b23a48;
+    }
+
+    [data-theme="mono"] {
+      --bg-paper: #efede7;
+      --fg-ink: #0b0b0a;
+      --accent-red: #0b0b0a;
+      --border-hairline: rgba(11, 11, 10, 0.25);
+      --border-strong: #0b0b0a;
+      --muted-ink: rgba(11, 11, 10, 0.65);
+      --invert-bg: #0b0b0a;
+      --invert-fg: #efede7;
+      --sparkle-color: #0b0b0a;
+    }
+
+    * {
+      box-sizing: border-box;
+      box-shadow: none !important;
+      background-image: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-paper);
+      color: var(--fg-ink);
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--fg-ink);
+      margin: 0;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .font-display {
+      font-family: 'Archivo Black', Impact, 'Arial Black', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .font-mono {
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .spk-wordmark {
+      font-family: 'Archivo Black', Impact, 'Arial Black', sans-serif;
+      font-style: italic;
+      text-transform: uppercase;
+      line-height: 0.88;
+      letter-spacing: -0.035em;
+    }
+
+    .spk-border {
+      border-color: var(--border-strong);
+    }
+
+    .spk-hairline {
+      border-color: var(--border-hairline);
+    }
+
+    .spk-muted {
+      color: var(--muted-ink);
+    }
+
+    .spk-sparkle {
+      color: var(--sparkle-color);
+    }
+
+    .spk-bg {
+      background-color: var(--bg-paper);
+    }
+
+    .spk-ink {
+      color: var(--fg-ink);
+    }
+
+    .spk-pill-solid {
+      background-color: var(--invert-bg);
+      color: var(--invert-fg);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .spk-pill-outline {
+      background-color: transparent;
+      color: var(--fg-ink);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .spk-pill-outline:hover {
+      background-color: var(--invert-bg);
+      color: var(--invert-fg);
+    }
+
+    .spk-trick-btn {
+      background-color: transparent;
+      color: var(--fg-ink);
+      border: 1.5px solid var(--border-strong);
+      transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+    }
+
+    .spk-trick-btn:hover {
+      background-color: var(--invert-bg);
+      color: var(--invert-fg);
+    }
+
+    .spk-trick-btn:active {
+      transform: scale(0.97);
+    }
+
+    .spk-trick-btn.is-active {
+      background-color: var(--invert-bg);
+      color: var(--invert-fg);
+    }
+
+    /* Editorial Marquee Ticker */
+    @keyframes spkMarquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .spk-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: spkMarquee 28s linear infinite;
+    }
+
+    .spk-marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Zine Directory Row Hover Inversion */
+    .door-row {
+      transition: background-color 0.16s ease, color 0.16s ease, padding-left 0.16s ease;
+    }
+
+    .door-row:hover {
+      background-color: var(--invert-bg);
+      color: var(--invert-fg);
+    }
+
+    .door-row:hover .door-muted {
+      color: var(--invert-fg);
+      opacity: 0.78;
+    }
+
+    .door-row:hover .door-badge {
+      border-color: var(--invert-fg);
+      color: var(--invert-fg);
+    }
+
+    /* Watermark menimpa/blend ke tulisan nama pintu (mis. YouTube) */
+    .door-name-wm {
+      position: relative;
+      display: inline-block;
+    }
+
+    .door-name-wm .door-watermark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) rotate(-6deg);
+      white-space: nowrap;
+      pointer-events: none;
+      font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.68em;
+      line-height: 1;
+      color: #a31621;
+      background: rgba(255, 248, 236, 0.92);
+      border: 2px solid #a31621;
+      outline: 1.5px solid #a31621;
+      outline-offset: 3px;
+      border-radius: 4px;
+      padding: 0.45em 0.8em 0.4em;
+      box-shadow: 0 1px 6px rgba(163, 22, 33, 0.25);
+      opacity: 0.96;
+    }
+
+    .door-row:hover .door-watermark {
+      background: rgba(163, 22, 33, 0.92);
+      color: #fff8ec;
+      border-color: #fff8ec;
+      outline-color: #fff8ec;
+    }
+
+    /* Username diblur kayak tersangka */
+    .door-blurred {
+      filter: blur(5px);
+      -webkit-filter: blur(5px);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* 3D Tilt Cards */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+      will-change: transform;
+    }
+
+    /* WebGL Canvas */
+    #spk-3d-canvas {
+      touch-action: none;
+      cursor: grab;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    #spk-3d-canvas:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#b23a48] selection:text-[#efede7]">
+
+  <!-- ========================================================================
+       STICKY EDITORIAL HEADER (10-website-header.svg compliant)
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 spk-bg border-b-[1.5px] spk-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Primary Horizontal Lockup (Clear space >= sparkle width) -->
+      <a href="#top" class="flex items-center gap-3 py-2 shrink-0" aria-label="Studio Pinggir Kasur Home">
+        <svg class="h-8 w-auto shrink-0" viewBox="0 0 116 90" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Studio Pinggir Kasur Symbol">
+          <!-- SPK ramp mark, traced from the banner lockup icon (solid brand red, punched dot) -->
+          <path fill-rule="evenodd" fill="#c02e43" d="M0 90 L116 90 L116 0 L81 0 C81 30 74 48 44 52 L0 52 Z M13 71 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" />
+        </svg>
+        <div class="spk-wordmark text-[13px] sm:text-[15px]">
+          <div>STUDIO</div>
+          <div>PINGGIR</div>
+          <div>KASUR<sup class="font-mono not-italic text-[8px] ml-0.5">TM</sup></div>
+        </div>
+      </a>
+
+      <!-- Desktop Index Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-medium tracking-tight">
+        <a href="#overview" class="hover:underline underline-offset-4" data-i18n="nav_overview">01/OVERVIEW</a>
+        <a href="#focus" class="hover:underline underline-offset-4" data-i18n="nav_focus">02/STACK [5]</a>
+        <a href="#doors" class="hover:underline underline-offset-4" data-i18n="nav_doors">03/DOORS [11]</a>
+        <a href="#works" class="hover:underline underline-offset-4" data-i18n="nav_works">04/WORKS [5]</a>
+        <a href="#operator" class="hover:underline underline-offset-4" data-i18n="nav_operator">05/OPERATOR</a>
+      </nav>
+
+      <!-- Utility Controls: Theme Switcher + Lang Toggle + Mobile Menu -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center border-[1.5px] spk-border rounded-full p-0.5 text-[11px] font-semibold" role="group" aria-label="Brand Theme Switcher">
+          <button type="button" onclick="setBrandTheme('paper')" id="btn-theme-paper" class="px-2.5 py-1 rounded-full transition-colors cursor-pointer">PAPER</button>
+          <button type="button" onclick="setBrandTheme('dark')" id="btn-theme-dark" class="px-2.5 py-1 rounded-full transition-colors cursor-pointer">DARK</button>
+          <button type="button" onclick="setBrandTheme('mono')" id="btn-theme-mono" class="px-2.5 py-1 rounded-full transition-colors cursor-pointer hidden sm:inline-block">MONO</button>
+        </div>
+
+        <button type="button" onclick="toggleLang()" id="btn-lang" class="px-2.5 py-1.5 text-[11px] font-semibold rounded-full spk-pill-outline cursor-pointer" title="Switch Language">
+          ID / EN
+        </button>
+
+        <button type="button" onclick="toggleMobileDrawer()" id="btn-mobile-menu" class="lg:hidden px-3 py-1.5 text-xs font-bold rounded-full spk-pill-solid cursor-pointer" aria-label="Toggle Menu">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden border-t spk-hairline spk-bg px-4 py-4">
+      <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+        <a href="#overview" onclick="toggleMobileDrawer()" class="p-2.5 border spk-hairline rounded-xl">✦ 01 / OVERVIEW</a>
+        <a href="#focus" onclick="toggleMobileDrawer()" class="p-2.5 border spk-hairline rounded-xl">◎ 02 / STACK [5]</a>
+        <a href="#doors" onclick="toggleMobileDrawer()" class="p-2.5 border spk-hairline rounded-xl">⌘ 03 / DOORS [11]</a>
+        <a href="#works" onclick="toggleMobileDrawer()" class="p-2.5 border spk-hairline rounded-xl">◇ 04 / WORKS [5]</a>
+        <a href="#operator" onclick="toggleMobileDrawer()" class="p-2.5 border spk-hairline rounded-xl col-span-2">◉ 05 / OPERATOR</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       LIVE STUDIO TELEMETRY STRIP
+       ======================================================================== -->
+  <div class="border-b spk-hairline text-[11px] sm:text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-y-2 gap-x-6">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="spk-sparkle text-sm leading-none">✦</span>
+        <span class="font-bold">ONARGUDEL ✓</span>
+        <span class="spk-muted">·</span>
+        <span id="status-text" class="spk-muted">online, but thin</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1 font-medium">
+        <div>
+          <span class="spk-muted" data-i18n="meta_hours_label">JAM STUDIO:</span>
+          <span class="font-semibold">23:00–05:00 WIB</span>
+        </div>
+        <div class="hidden sm:block spk-muted">|</div>
+        <div>
+          <span class="spk-muted">WIB · ASIA/JAKARTA:</span>
+          <span id="wib-clock" class="font-bold tabular-nums">--:--:--</span>
+          <span id="wib-date" class="spk-muted ml-1 hidden md:inline"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       01 / HERO POSTER & INTERACTIVE 3D SKATE PHYSICS STAGE
+       ======================================================================== -->
+  <main id="top">
+    <section id="overview" class="max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-12 pb-12 sm:pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+        <!-- Left 7 Cols: Monumental Editorial Poster Typography & Stack Selector -->
+        <div class="lg:col-span-7 flex flex-col justify-between space-y-7">
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider">
+              <span class="spk-sparkle text-base leading-none">✦</span>
+              <span>ONCHAIN | WEB3 | SKATE | AI | SLEEP</span>
+            </div>
+
+            <h1 class="spk-wordmark text-[clamp(3.3rem,8vw,6.8rem)] select-none">
+              <span class="block">STUDIO</span>
+              <span class="block">PINGGIR</span>
+              <span class="block">KASUR<sup class="font-mono not-italic text-base sm:text-2xl align-top ml-1">TM</sup></span>
+            </h1>
+          </div>
+
+          <p class="text-base sm:text-xl leading-relaxed max-w-2xl font-normal" data-i18n="hero_sub">
+            Dari pinggir kasur yang sama: onchain, web3, skate, AI, dan tidur sebagai bagian dari stack.
+          </p>
+
+          <!-- Interactive 5-Pillar Tagline Filter Pills -->
+          <div class="space-y-2.5">
+            <div class="text-[11px] uppercase tracking-widest spk-muted" data-i18n="pillar_prompt">
+              PILIH LAPISAN STACK (5 FOCUS AREAS · ONE STACK):
+            </div>
+            <div class="flex flex-wrap items-center gap-2" id="hero-pillar-pills">
+              <button type="button" onclick="selectHeroPillar('onchain')" data-pillar="onchain" class="px-3.5 py-1.5 rounded-full text-xs font-semibold spk-pill-solid cursor-pointer transition-colors">onchain</button>
+              <button type="button" onclick="selectHeroPillar('web3')" data-pillar="web3" class="px-3.5 py-1.5 rounded-full text-xs font-semibold spk-pill-outline cursor-pointer transition-colors">web3</button>
+              <button type="button" onclick="selectHeroPillar('skate')" data-pillar="skate" class="px-3.5 py-1.5 rounded-full text-xs font-semibold spk-pill-outline cursor-pointer transition-colors">skate</button>
+              <button type="button" onclick="selectHeroPillar('ai')" data-pillar="ai" class="px-3.5 py-1.5 rounded-full text-xs font-semibold spk-pill-outline cursor-pointer transition-colors">AI</button>
+              <button type="button" onclick="selectHeroPillar('sleep')" data-pillar="sleep" class="px-3.5 py-1.5 rounded-full text-xs font-semibold spk-pill-outline cursor-pointer transition-colors">sleep</button>
+            </div>
+            <div id="hero-pillar-readout" class="p-4 rounded-2xl border-[1.5px] spk-border text-xs sm:text-sm leading-relaxed">
+              <span class="font-bold uppercase">01 / ONCHAIN —</span>
+              <span id="hero-pillar-desc">Catatan, tanda terima (receipts), dan hal-hal yang tidak boleh bisa diedit setelah dipublikasikan.</span>
+            </div>
+          </div>
+
+          <!-- Primary CTA Row & Key Metrics -->
+          <div class="pt-1 flex flex-wrap items-center justify-between gap-4 border-t spk-hairline">
+            <div class="flex flex-wrap items-center gap-3 pt-4">
+              <a href="#doors" class="px-5 py-3 rounded-full text-xs sm:text-sm font-bold spk-pill-solid inline-flex items-center gap-2" data-i18n="cta_doors">
+                Lihat 11 pintu masuk ↓
+              </a>
+              <a href="#works" class="px-5 py-3 rounded-full text-xs sm:text-sm font-bold spk-pill-outline inline-flex items-center gap-2" data-i18n="cta_works">
+                5 karya terpilih
+              </a>
+            </div>
+
+            <div class="flex items-center gap-6 pt-4 text-xs">
+              <div>
+                <div class="spk-muted">FOKUS</div>
+                <div class="font-display text-xl">05</div>
+              </div>
+              <div class="h-7 w-[1px] bg-current opacity-20"></div>
+              <div>
+                <div class="spk-muted">PINTU</div>
+                <div class="font-display text-xl">11</div>
+              </div>
+              <div class="h-7 w-[1px] bg-current opacity-20"></div>
+              <div>
+                <div class="spk-muted">KARYA</div>
+                <div class="font-display text-xl">05</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Interactive 3D Blender Character & Real Skateboard Physics Stage -->
+        <div class="lg:col-span-5 rounded-[32px] border-[1.5px] spk-border p-4 sm:p-5 flex flex-col gap-3">
+          <!-- Top 3D Telemetry HUD -->
+          <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+            <div class="flex items-center gap-2">
+              <span class="spk-sparkle font-bold">✦</span>
+              <span class="font-bold uppercase" id="rig-mode-title">BLENDER 3D SKATER RIG</span>
+            </div>
+            <div class="flex items-center gap-2.5 tabular-nums">
+              <span id="telemetry-3d-coords" class="spk-muted hidden sm:inline">000° · Y 0.00</span>
+              <span class="font-bold" id="trick-combo-counter">TRICKS: 00 · x1</span>
+            </div>
+          </div>
+
+          <!-- Blender Camera Angle & Expression Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-1.5 font-mono text-[10px]">
+            <div class="flex items-center gap-1" id="cam-preset-pills">
+              <button type="button" data-cam="hero" onclick="set3DCameraPreset('hero')" class="px-2.5 py-1 rounded-full spk-pill-solid font-bold cursor-pointer">3/4 VIEW</button>
+              <button type="button" data-cam="closeup" onclick="set3DCameraPreset('closeup')" class="px-2.5 py-1 rounded-full spk-pill-outline font-bold cursor-pointer">CLOSEUP</button>
+              <button type="button" data-cam="fisheye" onclick="set3DCameraPreset('fisheye')" class="px-2.5 py-1 rounded-full spk-pill-outline font-bold cursor-pointer">FISHEYE</button>
+              <button type="button" data-cam="turntable" onclick="set3DCameraPreset('turntable')" class="px-2.5 py-1 rounded-full spk-pill-outline font-bold cursor-pointer">360°</button>
+            </div>
+            <div class="flex items-center gap-1" id="expr-pills">
+              <button type="button" data-expr="default" onclick="setCharacterExpression('default')" class="px-2 py-1 rounded-full spk-pill-solid font-bold cursor-pointer" title="Default Expression">😐</button>
+              <button type="button" data-expr="happy" onclick="setCharacterExpression('happy')" class="px-2 py-1 rounded-full spk-pill-outline font-bold cursor-pointer" title="Happy Expression">😄</button>
+              <button type="button" data-expr="surprised" onclick="setCharacterExpression('surprised')" class="px-2 py-1 rounded-full spk-pill-outline font-bold cursor-pointer" title="Surprised Expression">😮</button>
+              <button type="button" data-expr="focused" onclick="setCharacterExpression('focused')" class="px-2 py-1 rounded-full spk-pill-outline font-bold cursor-pointer" title="Focused Expression">😤</button>
+            </div>
+          </div>
+
+          <!-- Interactive WebGL Canvas Stage + Google Flow / Blender Cycles Render Overlay -->
+          <div id="canvas-stage-wrapper" class="relative w-full h-[360px] sm:h-[400px] rounded-[22px] border-[1.5px] spk-border overflow-hidden">
+            <canvas id="spk-3d-canvas" aria-label="Interactive Blender 3D Skater and Real Skateboard Physics Playground"></canvas>
+
+            <!-- Google Flow / Blender Cycles High-Res AI Render Overlay -->
+            <div id="flow-render-overlay" class="hidden absolute inset-0 z-20 spk-bg flex flex-col items-center justify-center p-3">
+              <div id="flow-loading-state" class="hidden flex-col items-center justify-center gap-3 text-center p-4">
+                <div class="spk-sparkle text-3xl animate-spin">✦</div>
+                <div class="font-mono text-xs font-bold uppercase tracking-wider">RENDERING BLENDER CYCLES × GOOGLE FLOW...</div>
+                <div class="font-mono text-[11px] spk-muted max-w-xs" id="flow-prompt-preview">Generating 3D cinematic skate render...</div>
+              </div>
+              <div id="flow-result-state" class="hidden relative w-full h-full rounded-[16px] overflow-hidden border spk-border">
+                <img id="flow-render-img" alt="Blender Cycles 3D Skater Render" class="w-full h-full object-cover" />
+                <div class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full spk-bg border spk-border font-mono text-[10px] font-bold uppercase">
+                  <span class="spk-sparkle">✦</span> SPK HERO STILL
+                </div>
+                <button type="button" onclick="closeFlowRenderOverlay()" class="absolute top-2.5 right-2.5 px-3 py-1 rounded-full spk-pill-solid font-mono text-[10px] font-bold cursor-pointer">
+                  ← BACK TO 3D RIG
+                </button>
+              </div>
+            </div>
+
+            <!-- Top-Left Live Trick Status Badge -->
+            <div id="trick-status-badge" class="absolute top-3 left-3 px-3 py-1 rounded-full spk-bg border spk-border font-mono text-[10px] font-bold uppercase pointer-events-none">
+              <span class="spk-sparkle">✦</span> ROLLING · REGULAR
+            </div>
+
+            <!-- Top-Right Slow-Mo Toggle -->
+            <button type="button" id="btn-slowmo" onclick="toggleSlowMo()" class="absolute top-3 right-3 px-3 py-1 rounded-full spk-bg border spk-border font-mono text-[10px] font-bold cursor-pointer hover:opacity-80">
+              SLOW-MO [S]: OFF
+            </button>
+
+            <!-- Bottom-Left Orbit & Zoom Hint -->
+            <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full spk-bg border spk-hairline font-mono text-[10px] spk-muted pointer-events-none">
+              DRAG ORBIT · SCROLL ZOOM
+            </div>
+
+            <!-- Bottom-Right Viewport Shading & Google Flow Render Buttons -->
+            <div class="absolute bottom-3 right-3 flex items-center gap-1.5">
+              <button type="button" id="btn-flow-render" onclick="generateFlowCyclesRender()" class="px-3 py-1 rounded-full spk-pill-solid font-mono text-[10px] font-bold cursor-pointer" title="Render current trick in Blender Cycles / Google Flow AI">
+                ✦ FLOW RENDER
+              </button>
+              <button type="button" id="btn-shading-mode" onclick="cycleBlenderShading()" class="px-2.5 py-1 rounded-full spk-bg border spk-border font-mono text-[10px] font-bold cursor-pointer hover:opacity-80">
+                RENDER
+              </button>
+            </div>
+          </div>
+
+          <!-- Clean 3x4 Grid of 12 Authentic Skateboard Tricks -->
+          <div id="skate-trick-grid" class="grid grid-cols-3 gap-1.5 font-mono text-[10px] sm:text-[11px]">
+            <button type="button" data-trick="ollie" onclick="triggerSkateTrick('ollie')" class="spk-trick-btn px-2 py-2 rounded-xl font-bold cursor-pointer text-center">
+              OLLIE
+            </button>
+            <button type="button" data-trick="kickflip" onclick="triggerSkateTrick('kickflip')" class="spk-trick-btn px-2 py-2 rounded-xl font-bold cursor-pointer text-center">
+              KICKFLIP
+            </button>
+            <button type="button" data-trick="heelflip" onclick="triggerSkateTrick('heelflip')" class="spk-trick-btn px-2 py-2 rounded-xl font-bold cursor-pointer text-center">
+              HEELFLIP
+            </button>
+            <button type="button" data-trick="doubleflip" onclick="triggerSkateTrick('doubleflip')" class="spk-trick-btn px-2 py-2 rounded-xl font-bold cursor-pointer text-center">
+              DOUBLE FLIP
+            </button>
+            <button type="button" data-trick="shuvit" onclick="triggerSkateTrick('shuvit')" class="spk-trick-btn px-2 py-2 rounded-xl font-bold cursor-pointer text-center">
+              360 SHUVIT
+            </button>
+            <button type="button" data-trick="treflip" onclick="triggerSkateTrick('treflip')" class="spk-trick-btn px-2 py-2 rounded-xl font-bold cursor-pointer text-center">
+              TRE FLIP
+            </button>
+            <button type="button" data-trick="hardflip" onclick="triggerSkateTrick('hardflip')" class="spk-trick-btn px-2 py-2 rounded-xl font-bold cursor-pointer text-center">
+              HARDFLIP
+            </button>
+            <button type="button" data-trick="impossible" onclick="triggerSkateTrick('impossible')" class="spk-trick-btn px-2 py-2 rounded-xl font-bold cursor-pointer text-center">
+              IMPOSSIBLE
+            </button>
+            <button type="button" data-trick="grind" onclick="triggerSkateTrick('grind')" class="spk-trick-btn px-2 py-2 rounded-xl font-bold cursor-pointer text-center">
+              50-50 GRIND
+            </button>
+            <button type="button" data-trick="boardslide" onclick="triggerSkateTrick('boardslide')" class="spk-trick-btn px-2 py-2 rounded-xl font-bold cursor-pointer text-center">
+              BOARDSLIDE
+            </button>
+            <button type="button" data-trick="noseblunt" onclick="triggerSkateTrick('noseblunt')" class="spk-trick-btn px-2 py-2 rounded-xl font-bold cursor-pointer text-center">
+              NOSEBLUNT
+            </button>
+            <button type="button" data-trick="manual" onclick="triggerSkateTrick('manual')" class="spk-trick-btn px-2 py-2 rounded-xl font-bold cursor-pointer text-center">
+              MANUAL
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         EDITORIAL MARQUEE STRIP
+         ======================================================================== -->
+    <div class="border-y-[1.5px] spk-border py-3 overflow-hidden select-none">
+      <div class="spk-marquee-track font-display text-sm sm:text-base uppercase tracking-wider">
+        <div class="flex items-center gap-6 pr-6">
+          <span>ONCHAIN</span><span class="spk-sparkle">✦</span>
+          <span>WEB3</span><span class="spk-sparkle">✦</span>
+          <span>SKATE</span><span class="spk-sparkle">✦</span>
+          <span>AI</span><span class="spk-sparkle">✦</span>
+          <span>SLEEP</span><span class="spk-sparkle">✦</span>
+          <span>WORK FROM THE EDGE OF THE BED, SHIP BEFORE SLEEP</span><span class="spk-sparkle">✦</span>
+        </div>
+        <div class="flex items-center gap-6 pr-6" aria-hidden="true">
+          <span>ONCHAIN</span><span class="spk-sparkle">✦</span>
+          <span>WEB3</span><span class="spk-sparkle">✦</span>
+          <span>SKATE</span><span class="spk-sparkle">✦</span>
+          <span>AI</span><span class="spk-sparkle">✦</span>
+          <span>SLEEP</span><span class="spk-sparkle">✦</span>
+          <span>WORK FROM THE EDGE OF THE BED, SHIP BEFORE SLEEP</span><span class="spk-sparkle">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         02 / 5 FOCUS AREAS · ONE STACK (SWISS EDITORIAL INDEX)
+         ======================================================================== -->
+    <section id="focus" class="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b-[1.5px] spk-border">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-widest spk-muted mb-2">
+            <span class="spk-sparkle">✦</span> 5 FOCUS AREAS · ONE STACK
+          </div>
+          <h2 class="spk-wordmark text-4xl sm:text-6xl" data-i18n="focus_heading">LIMA FOKUS. SATU KASUR.</h2>
+        </div>
+        <p class="text-xs sm:text-sm spk-muted max-w-md" data-i18n="focus_caption">
+          Klik tiap lapisan untuk membaca arsitektur kerja harian dari pinggir kasur.
+        </p>
+      </div>
+
+      <div id="focus-accordion" class="divide-y spk-hairline border-b-[1.5px] spk-border"></div>
+    </section>
+
+    <!-- ========================================================================
+         03 / 11 DOORS DIRECTORY + SPK AI DASHBOARD STATUS
+         ======================================================================== -->
+    <section id="doors" class="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-20 border-t-[1.5px] spk-border">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-widest spk-muted mb-2">
+            <span class="spk-sparkle">✦</span> 11 DOORS · EVERY DOOR IN
+          </div>
+          <h2 class="spk-wordmark text-4xl sm:text-6xl" data-i18n="doors_heading">11 PINTU MASUK</h2>
+        </div>
+
+        <!-- Category Filters + Live Search -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div class="flex flex-wrap gap-1.5 text-xs font-semibold" id="door-filter-pills">
+            <button type="button" onclick="setDoorFilter('all')" data-filter="all" class="px-3 py-1.5 rounded-full spk-pill-solid cursor-pointer">ALL [11]</button>
+            <button type="button" onclick="setDoorFilter('social')" data-filter="social" class="px-3 py-1.5 rounded-full spk-pill-outline cursor-pointer">SOCIAL [3]</button>
+            <button type="button" onclick="setDoorFilter('code')" data-filter="code" class="px-3 py-1.5 rounded-full spk-pill-outline cursor-pointer">CODE &amp; DIRECT [2]</button>
+            <button type="button" onclick="setDoorFilter('shop')" data-filter="shop" class="px-3 py-1.5 rounded-full spk-pill-outline cursor-pointer">SHOP &amp; STOCK [6]</button>
+          </div>
+
+          <div class="relative">
+            <input
+              type="text"
+              id="door-search"
+              oninput="renderDoors()"
+              placeholder="Cari pintu / toko..."
+              aria-label="Cari pintu masuk"
+              class="w-full sm:w-56 px-4 py-1.5 rounded-full border-[1.5px] spk-border bg-transparent text-xs focus:outline-none"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Zine Ledger Rows for 11 Doors -->
+      <div id="doors-list" class="border-t-[1.5px] spk-border divide-y spk-hairline"></div>
+
+      <div id="doors-empty" class="hidden py-10 text-center text-sm spk-muted border-b spk-hairline">
+        Tidak ada pintu yang cocok dengan pencarian itu.
+      </div>
+
+      <!-- SPK AI — Dashboard Status Strip -->
+      <div class="mt-10 rounded-[28px] border-[1.5px] spk-border p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold uppercase">
+            <span class="spk-sparkle">✦</span>
+            <span>SPK AI — DASHBOARD</span>
+            <span class="px-2.5 py-0.5 rounded-full border spk-border text-[11px]">● MAINTENANCE</span>
+          </div>
+          <p class="text-xs sm:text-sm spk-muted leading-relaxed" data-i18n="spkai_desc">
+            Credit dashboard untuk SPK AI: harga live per 1M token, daftar model, dan cek balance/pemakaian menggunakan API key sendiri.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0 text-xs font-semibold">
+          <span class="px-3.5 py-2 rounded-full border spk-hairline spk-muted">api.urelkdubdqwr.xyz</span>
+          <a href="https://studiopinggirkasur.xyz/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full spk-pill-outline">
+            Kebijakan Kredit &amp; Refund ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         04 / 5 SELECTED WORKS — LOOKBOOK CASE-STUDY SPREADS
+         ======================================================================== -->
+    <section id="works" class="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-20 border-t-[1.5px] spk-border">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-widest spk-muted mb-2">
+            <span class="spk-sparkle">✦</span> BUILT, SHIPPED, STILL RUNNING
+          </div>
+          <h2 class="spk-wordmark text-4xl sm:text-6xl" data-i18n="works_heading">KARYA TERPILIH</h2>
+        </div>
+
+        <div class="w-full lg:w-64">
+          <input
+            type="text"
+            id="work-search"
+            oninput="renderWorks()"
+            placeholder="Filter karya / repo..."
+            aria-label="Filter karya terpilih"
+            class="w-full px-4 py-2 rounded-full border-[1.5px] spk-border bg-transparent text-xs focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <div id="works-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+
+      <div id="works-empty" class="hidden py-10 text-center text-sm spk-muted border spk-hairline rounded-2xl">
+        Tidak ada karya yang cocok dengan pencarian itu.
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         05 / OPERATORNYA & INTERACTIVE STUDIO CLI TERMINAL
+         ======================================================================== -->
+    <section id="operator" class="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-20 border-t-[1.5px] spk-border">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Operator Profile Card -->
+        <div class="lg:col-span-5 rounded-[28px] border-[1.5px] spk-border p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="flex items-center gap-4">
+            <svg class="w-16 h-16 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ONARGUDEL Social Avatar">
+              <circle cx="60" cy="60" r="58" fill="var(--invert-bg)" />
+              <g transform="translate(22, 16) scale(0.46)">
+                <path d="M18 46 H104 C112 46 117 51 117 58 V84 C117 91 112 96 105 97 L30 105 C22 106 16 100 16 92 V56 C16 50 17 46 18 46 Z" fill="var(--invert-fg)" />
+                <path d="M16 46 H105 C112 46 117 50 117 56 C109 67 100 72 86 72 H42 C29 72 21 67 16 58 Z" fill="var(--invert-bg)" />
+                <path d="M24 85 Q65 92 110 82" stroke="var(--invert-bg)" stroke-width="4.2" stroke-linecap="round" />
+                <path d="M32 45 C37 25 69 22 77 41 L66 49 H38 C33 49 31 47 32 45 Z" fill="var(--invert-bg)" stroke="var(--invert-fg)" stroke-width="5.5" stroke-linejoin="round" />
+                <circle cx="34" cy="109" r="6.8" fill="var(--invert-fg)" />
+                <circle cx="99" cy="102" r="6.8" fill="var(--invert-fg)" />
+                <path d="M148 16 L154 36 L174 42 L154 48 L148 68 L142 48 L122 42 L142 36 Z" fill="var(--sparkle-color)" />
+              </g>
+              <text x="60" y="84" text-anchor="middle" fill="var(--invert-fg)" font-family="'Archivo Black', sans-serif" font-style="italic" font-size="9.5">STUDIO</text>
+              <text x="60" y="94" text-anchor="middle" fill="var(--invert-fg)" font-family="'Archivo Black', sans-serif" font-style="italic" font-size="9.5">PINGGIR</text>
+              <text x="60" y="104" text-anchor="middle" fill="var(--invert-fg)" font-family="'Archivo Black', sans-serif" font-style="italic" font-size="9.5">KASUR</text>
+            </svg>
+
+            <div>
+              <div class="text-xs spk-muted uppercase">OPERATORNYA · SITTING ON THE EDGE</div>
+              <div class="font-display text-2xl sm:text-3xl">ONARGUDEL ✓</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 text-xs font-medium">
+            <span class="px-3 py-1 rounded-full border spk-border">Studio operator</span>
+            <span class="px-3 py-1 rounded-full border spk-border">Agent builder</span>
+            <span class="px-3 py-1 rounded-full border spk-border">Onchain researcher</span>
+            <span class="px-3 py-1 rounded-full border spk-border">Evening skater</span>
+            <span class="px-3 py-1 rounded-full border spk-border">7 hours of sleep, no DMs</span>
+          </div>
+
+          <blockquote class="border-l-2 spk-border pl-4 text-sm italic">
+            “Work from the edge of the bed, ship before sleep.”
+            <footer class="not-italic text-xs font-bold mt-1">— STUDIO PINGGIR KASUR</footer>
+          </blockquote>
+        </div>
+
+        <!-- Interactive Studio CLI Terminal -->
+        <div class="lg:col-span-7 rounded-[28px] border-[1.5px] spk-border p-6 sm:p-8 flex flex-col justify-between gap-4 font-mono">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b spk-hairline pb-3 text-xs">
+            <div class="flex items-center gap-2 font-bold">
+              <span class="spk-sparkle">✦</span>
+              <span>studio:~$ cat studio.txt</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              <button type="button" onclick="runTerminalCmd('treflip')" class="px-2.5 py-0.5 rounded-full border spk-border cursor-pointer hover:opacity-75">treflip</button>
+              <button type="button" onclick="runTerminalCmd('boardslide')" class="px-2.5 py-0.5 rounded-full border spk-border cursor-pointer hover:opacity-75">boardslide</button>
+              <button type="button" onclick="runTerminalCmd('impossible')" class="px-2.5 py-0.5 rounded-full border spk-border cursor-pointer hover:opacity-75">impossible</button>
+              <button type="button" onclick="runTerminalCmd('line')" class="px-2.5 py-0.5 rounded-full border spk-border cursor-pointer hover:opacity-75">line</button>
+              <button type="button" onclick="runTerminalCmd('slowmo')" class="px-2.5 py-0.5 rounded-full border spk-border cursor-pointer hover:opacity-75">slowmo</button>
+            </div>
+          </div>
+
+          <div id="terminal-output" class="space-y-3 text-xs sm:text-sm leading-relaxed max-h-60 overflow-y-auto pr-1">
+            <div class="space-y-1 spk-muted">
+              <p class="spk-ink font-semibold">Code. Profile repo. My work, on display in the profile repo.</p>
+              <p>Banner Studio Pinggir Kasur — <span class="spk-ink font-semibold">The Internet Is My Playground</span>, sampul Facebook Page Studio Pinggir.</p>
+              <p>Repo: <a href="https://github.com/urelkdubdqwr/urelkdubdqwr" target="_blank" rel="noopener noreferrer" class="underline spk-ink">github.com/urelkdubdqwr/urelkdubdqwr ↗</a></p>
+              <p class="text-xs pt-1">Commands: <span class="spk-ink">help</span>, <span class="spk-ink">tricks</span>, <span class="spk-ink">treflip</span>, <span class="spk-ink">boardslide</span>, <span class="spk-ink">noseblunt</span>, <span class="spk-ink">line</span>, <span class="spk-ink">stance</span>, <span class="spk-ink">slowmo</span></p>
+            </div>
+          </div>
+
+          <form onsubmit="handleTerminalSubmit(event)" class="flex items-center gap-2 pt-3 border-t spk-hairline text-xs">
+            <span class="font-bold">studio:~$</span>
+            <input
+              type="text"
+              id="terminal-input"
+              placeholder="type 'treflip', 'boardslide', 'line', or 'stance'..."
+              autocomplete="off"
+              class="flex-1 bg-transparent focus:outline-none"
+            />
+            <button type="submit" class="px-4 py-1.5 rounded-full spk-pill-solid font-semibold cursor-pointer">RUN</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="border-t-[1.5px] spk-border py-8 px-4 sm:px-8 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="font-semibold">
+        © 2018–sekarang · STUDIO PINGGIR KASUR // INTERNET TRENCHES
+      </div>
+      <div class="spk-muted">
+        TANPA COOKIE. TANPA TRACKER. CUMA TAUTAN.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="spk-toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-full spk-pill-solid text-xs font-semibold opacity-0 pointer-events-none transition-opacity duration-200">
+    Copied!
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION DATA, BLENDER 3D SKATER & REAL SKATEBOARD ENGINE
+       ======================================================================== -->
+  <script>
+    const STUDIO_DATA = {
+      pillars: {
+        onchain: {
+          num: '01',
+          title: 'ONCHAIN',
+          id: 'Catatan, tanda terima (receipts), dan hal-hal yang tidak boleh bisa diedit setelah dipublikasikan.',
+          en: 'Notes, receipts, and things that should not be editable once published.'
+        },
+        web3: {
+          num: '02',
+          title: 'WEB3',
+          id: 'Riset, produk kecil, dan komunitas yang tumbuh dari timeline, bukan dari pitch deck.',
+          en: 'Research, small products, and communities that grow from the timeline, not from a deck.'
+        },
+        skate: {
+          num: '03',
+          title: 'SKATE',
+          id: 'Belajar cara jatuh jam 6 sore. Trotoar, ramp, dan alasan nyata untuk beranjak dari kursi.',
+          en: 'Learning how to fall at 6pm. Curbs, ramps, and a reason to leave the chair.'
+        },
+        ai: {
+          num: '04',
+          title: 'AI',
+          id: 'Agen yang terus bekerja saat manusia tidur. Sisi teknisnya, bukan sekadar hype.',
+          en: 'Agents that keep working while humans sleep. The technical side, not the hype.'
+        },
+        sleep: {
+          num: '05',
+          title: 'SLEEP',
+          id: 'Bagian terpenting dari stack. Tidur cukup, tutup layar lebih dulu, balas DM belakangan.',
+          en: 'The most important part of the stack. Sleep enough, close the screen first, DMs later.'
+        }
+      },
+
+      doors: [
+        {
+          cat: 'social',
+          name: 'YouTube / Studio Pinggir Kasur',
+          desc_id: 'Shorts & video — Info yang Nggak Penting-Penting Amat.',
+          desc_en: 'Shorts & videos — Info yang Nggak Penting-Penting Amat.',
+          handle: '@studiopinggirkasur',
+          action_id: 'US ONLY',
+          action_en: 'US ONLY',
+          url: '',
+          watermark: 'sorry ngab, US only',
+          blurred: true,
+          active: false
+        },
+        {
+          cat: 'social',
+          name: 'Shopee Video / Studio Pinggir Kasur',
+          desc_id: 'Video Shopee Studio — tonton & belanja langsung dari videonya.',
+          desc_en: 'Studio Shopee Video — watch & shop straight from the video.',
+          handle: 'SHOPEE VIDEO',
+          action_id: 'Tonton ↗',
+          action_en: 'Watch ↗',
+          url: 'https://id.shp.ee/onsdjsg5?fromSource=copy_link&smtt=0.0.9',
+          active: true
+        },
+        {
+          cat: 'social',
+          name: 'Facebook / Studio Pinggir Kasur',
+          desc_id: 'Reels & cross-post dari jadwal tayang YouTube.',
+          desc_en: 'Reels & cross-posts from the YouTube slate.',
+          handle: 'PAGE',
+          action_id: 'Follow ↗',
+          action_en: 'Follow ↗',
+          url: 'https://www.facebook.com/studiopinggirkasur',
+          active: true
+        },
+        {
+          cat: 'code',
+          name: 'Email / Studio',
+          desc_id: 'Bisnis, kolaborasi, dan pertanyaan proyek — langsung ke inbox studio.',
+          desc_en: 'Business, collabs, and project inquiries — straight to the studio inbox.',
+          handle: 'onarrism@gmail.com',
+          action_id: 'Write ↗',
+          action_en: 'Write ↗',
+          url: 'mailto:onarrism@gmail.com',
+          copyable: 'onarrism@gmail.com',
+          active: true
+        },
+        {
+          cat: 'code',
+          name: 'GitHub / Lab',
+          desc_id: 'Kode, tools, agen AI, dan eksperimen setengah jadi.',
+          desc_en: 'Code, tools, agents, half-finished experiments.',
+          handle: 'CODE',
+          action_id: 'Explore ↗',
+          action_en: 'Explore ↗',
+          url: 'https://github.com/urelkdubdqwr',
+          active: true
+        },
+        {
+          cat: 'shop',
+          name: 'Gumroad / Shop',
+          desc_id: 'Toko utama — vector mega bundles, template Remotion, prompt packs & storybook (USD).',
+          desc_en: 'The main shop — vector mega bundles, Remotion templates, prompt packs & cozy storybooks, priced in USD.',
+          handle: 'ONARGUDEL',
+          action_id: 'Shop ↗',
+          action_en: 'Shop ↗',
+          url: 'https://onargudel.gumroad.com/',
+          active: true
+        },
+        {
+          cat: 'shop',
+          name: 'Lynk / Toko Indonesia',
+          desc_id: 'Produk digital yang sama dengan harga rupiah — bayar lokal, unduh langsung.',
+          desc_en: 'Same digital products priced in IDR — local payment, instant download.',
+          handle: 'LYNK.ID/ONARGUDEL',
+          action_id: 'Belanja ↗',
+          action_en: 'Shop IDR ↗',
+          url: 'https://lynk.id/onargudel',
+          active: true
+        },
+        {
+          cat: 'shop',
+          name: 'Mayar / Toko Indonesia',
+          desc_id: 'Etalase + payment link Indonesia: katalog lengkap Studio Pinggir Kasur, checkout lokal.',
+          desc_en: 'Indonesian storefront + payment link: full Studio Pinggir Kasur catalog, local checkout.',
+          handle: 'STUDIOPINGGIRKASUR.MYR.ID',
+          action_id: 'Belanja ↗',
+          action_en: 'Shop IDR ↗',
+          url: 'https://studiopinggirkasur.myr.id/',
+          active: true
+        },
+        {
+          cat: 'shop',
+          name: 'Benable / Gift Guides',
+          desc_id: 'Kurasi panduan hadiah & rekomendasi produk pilihan dari Studio.',
+          desc_en: 'Curated gift guides & product picks from the Studio — find the good stuff faster.',
+          handle: '@STUDIOPINGGIRKASUR',
+          action_id: 'Browse ↗',
+          action_en: 'Browse ↗',
+          url: 'https://benable.com/studiopinggirkasur',
+          active: true
+        },
+        {
+          cat: 'shop',
+          name: 'Shutterstock / Stock',
+          desc_id: 'Vektor stok, ilustrasi & video loops — 1.000+ aset terlisensi global.',
+          desc_en: 'Stock vectors, illustrations & video loops — 1,000+ assets, licensed worldwide.',
+          handle: 'CONTRIBUTOR',
+          action_id: 'License ↗',
+          action_en: 'License ↗',
+          url: 'https://www.shutterstock.com/',
+          active: true
+        },
+        {
+          cat: 'shop',
+          name: 'Adobe Stock',
+          desc_id: 'Gambar stok & vektor di Adobe Stock — rak terbaru, segera dibuka.',
+          desc_en: 'Stock images & vectors on Adobe Stock — the newest shelf, opening soon.',
+          handle: 'SOON',
+          action_id: 'SOON',
+          action_en: 'SOON',
+          url: '',
+          active: false
+        }
+      ],
+
+      works: [
+        {
+          num: '01',
+          title: 'Internet Court',
+          tag: 'GenLayer × x402',
+          desc_id: 'Paywall teradjudikasi — GenLayer × x402: agen membayar lewat x402, validator LLM memutus sengketa pengiriman secara on-chain. Vonis + reputasi, tanpa escrow.',
+          desc_en: 'Adjudicated paywall — GenLayer × x402: agents pay over x402, LLM validators rule delivery disputes on-chain. Verdict + reputation, no escrow.',
+          url: 'https://github.com/urelkdubdqwr'
+        },
+        {
+          num: '02',
+          title: 'Softly',
+          tag: 'Bolt Builders Week',
+          desc_id: 'Meja penagihan yang sopan — dibangun untuk Bolt Builders Week.',
+          desc_en: 'Polite collections desk — Bolt Builders Week.',
+          url: 'https://github.com/urelkdubdqwr'
+        },
+        {
+          num: '03',
+          title: 'SignalShield',
+          tag: '17 Tests Green',
+          desc_id: 'Pemindai klaim kripto berbasis bukti: tempel klaim + sumber, dapatkan sinyal risiko dan receipt yang bisa dibagikan. 17 tes hijau.',
+          desc_en: 'Evidence-first crypto claim scanner: paste claim + sources, get risk signals and a shareable receipt. 17 tests green.',
+          url: 'https://github.com/urelkdubdqwr'
+        },
+        {
+          num: '04',
+          title: 'ArmorCodex (demo)',
+          tag: 'OpenAI Codex Security',
+          desc_id: 'Keamanan Bash berbasis intent untuk OpenAI Codex — demo bounty: penegakan aturan, pemantauan, dan bukti eksekusi.',
+          desc_en: 'Intent-based Bash security for OpenAI Codex — bounty demo: enforce, monitor, execution evidence.',
+          url: 'https://github.com/urelkdubdqwr'
+        },
+        {
+          num: '05',
+          title: 'Jailbreak Recipe',
+          tag: 'Self-Hosted AI Guard',
+          desc_id: 'Kontrol lapisan prompt untuk agen AI self-hosted: sepuluh titik injeksi, penjaga self-healing, dan batas yang dijaga bobot model.',
+          desc_en: 'Prompt-layer control for a self-hosted AI agent: ten injection points, a self-healing guard, and the limits the model weights keep.',
+          url: 'https://github.com/urelkdubdqwr'
+        }
+      ]
+    };
+
+    let currentLang = 'id';
+    let currentTheme = 'paper';
+    let currentDoorFilter = 'all';
+    let activeFocusKey = 'onchain';
+
+    /* ========================================================================
+       12 AUTHENTIC SKATEBOARD TRICKS & BLENDER-STYLE 3D SKATER ENGINE
+       ======================================================================== */
+    const SKATE_TRICKS = {
+      ollie: {
+        label: 'POP OLLIE',
+        duration: 0.76,
+        height: 1.05,
+        popPitch: 0.44,
+        rollTurns: 0,
+        yawTurns: 0,
+        pitchTurns: 0,
+        independentBoard: false,
+        curbMode: null,
+        sparks: 10,
+        isRedSpark: true
+      },
+      kickflip: {
+        label: 'KICKFLIP',
+        duration: 0.88,
+        height: 1.18,
+        popPitch: 0.30,
+        rollTurns: 1,
+        yawTurns: 0,
+        pitchTurns: 0,
+        independentBoard: true,
+        curbMode: null,
+        sparks: 16,
+        isRedSpark: true
+      },
+      heelflip: {
+        label: 'HEELFLIP',
+        duration: 0.88,
+        height: 1.18,
+        popPitch: 0.30,
+        rollTurns: -1,
+        yawTurns: 0,
+        pitchTurns: 0,
+        independentBoard: true,
+        curbMode: null,
+        sparks: 16,
+        isRedSpark: true
+      },
+      doubleflip: {
+        label: 'DOUBLE KICKFLIP',
+        duration: 1.02,
+        height: 1.35,
+        popPitch: 0.34,
+        rollTurns: 2,
+        yawTurns: 0,
+        pitchTurns: 0,
+        independentBoard: true,
+        curbMode: null,
+        sparks: 22,
+        isRedSpark: true
+      },
+      shuvit: {
+        label: '360 POP SHUVIT',
+        duration: 0.86,
+        height: 1.10,
+        popPitch: 0.22,
+        rollTurns: 0,
+        yawTurns: 1,
+        pitchTurns: 0,
+        independentBoard: true,
+        curbMode: null,
+        sparks: 14,
+        isRedSpark: false
+      },
+      treflip: {
+        label: '360 TRE FLIP',
+        duration: 1.00,
+        height: 1.35,
+        popPitch: 0.32,
+        rollTurns: 1,
+        yawTurns: 1,
+        pitchTurns: 0,
+        independentBoard: true,
+        curbMode: null,
+        sparks: 24,
+        isRedSpark: true
+      },
+      hardflip: {
+        label: 'HARDFLIP',
+        duration: 0.96,
+        height: 1.30,
+        popPitch: 0.58,
+        rollTurns: 1,
+        yawTurns: -0.5,
+        pitchTurns: 0,
+        independentBoard: true,
+        curbMode: null,
+        sparks: 20,
+        isRedSpark: true
+      },
+      impossible: {
+        label: 'IMPOSSIBLE 360',
+        duration: 0.98,
+        height: 1.36,
+        popPitch: 0,
+        rollTurns: 0,
+        yawTurns: 0,
+        pitchTurns: 1,
+        independentBoard: true,
+        curbMode: null,
+        sparks: 22,
+        isRedSpark: true
+      },
+      grind: {
+        label: '50-50 CURB GRIND',
+        duration: 1.28,
+        height: 0.42,
+        popPitch: 0.28,
+        rollTurns: 0,
+        yawTurns: 0,
+        pitchTurns: 0,
+        independentBoard: false,
+        curbMode: '5050',
+        sparks: 14,
+        isRedSpark: true
+      },
+      boardslide: {
+        label: 'FS BOARDSLIDE',
+        duration: 1.34,
+        height: 0.44,
+        popPitch: 0.30,
+        rollTurns: 0,
+        yawTurns: 0,
+        pitchTurns: 0,
+        independentBoard: false,
+        curbMode: 'boardslide',
+        sparks: 16,
+        isRedSpark: true
+      },
+      noseblunt: {
+        label: 'NOSEBLUNT SLIDE',
+        duration: 1.40,
+        height: 0.48,
+        popPitch: 0.35,
+        rollTurns: 0,
+        yawTurns: 0,
+        pitchTurns: 0,
+        independentBoard: false,
+        curbMode: 'noseblunt',
+        sparks: 20,
+        isRedSpark: true
+      },
+      manual: {
+        label: 'TAIL WHEELIE MANUAL',
+        duration: 1.36,
+        height: 0.14,
+        popPitch: 0.36,
+        rollTurns: 0,
+        yawTurns: 0,
+        pitchTurns: 0,
+        independentBoard: false,
+        curbMode: 'manual',
+        sparks: 8,
+        isRedSpark: false
+      }
+    };
+
+    const spk3D = {
+      scene: null,
+      camera: null,
+      renderer: null,
+      worldGroup: null,
+      positionGroup: null,
+      boardYawGroup: null,
+      boardPitchGroup: null,
+      boardRollGroup: null,
+      skaterRoot: null,
+      pelvisGroup: null,
+      torsoGroup: null,
+      headGroup: null,
+      glassesGroup: null,
+      eyebrowLeft: null,
+      eyebrowRight: null,
+      eyelidLeft: null,
+      eyelidRight: null,
+      mouthGroup: null,
+      faceCanvas: null,
+      faceTexture: null,
+      leftShoulder: null,
+      rightShoulder: null,
+      leftElbow: null,
+      rightElbow: null,
+      leftHip: null,
+      rightHip: null,
+      leftKnee: null,
+      rightKnee: null,
+      leftAnkle: null,
+      rightAnkle: null,
+      shadowDisc: null,
+      trackLines: [],
+      wheels: [],
+      sparks: [],
+      allMeshes: [],
+      originalMaterials: new Map(),
+      clayMaterial: null,
+      envMaterials: {},
+      shadingMode: 'render',
+      cameraPreset: 'hero',
+      expression: 'default',
+      lastActiveTrick: 'kickflip',
+      blinkTimer: 2.2,
+      blinkAmount: 0,
+      zoomDist: 4.35,
+      slowMo: false,
+      isGoofy: false,
+      trickCount: 0,
+      comboStreak: 0,
+      lastTrickTimestamp: 0,
+      lineQueue: [],
+      isDragging: false,
+      dragMoved: false,
+      prevPointer: { x: 0, y: 0 },
+      targetRot: { x: -0.02, y: -0.85 },
+      currentRot: { x: -0.02, y: -0.85 },
+      targetCamPos: new THREE.Vector3(0, 0.55, 3.55),
+      targetLookAt: new THREE.Vector3(0, 0.12, 0),
+      currentLookAt: new THREE.Vector3(0, 0.12, 0),
+      targetFov: 35,
+      trickType: null,
+      trickProgress: 0,
+      startJumpY: 0,
+      currentJumpY: 0,
+      landingCrouch: 0,
+      landingVel: 0
+    };
+
+    function getThemeHexColors() {
+      if (currentTheme === 'dark') {
+        return {
+          ink: 0xefede7,
+          paper: 0x0b0b0a,
+          sparkle: 0xb23a48,
+          curb: 0x262523,
+          grid: 0x3b3935,
+          plaza: 0x171615
+        };
+      }
+      if (currentTheme === 'mono') {
+        return {
+          ink: 0x0b0b0a,
+          paper: 0xefede7,
+          sparkle: 0x0b0b0a,
+          curb: 0xd6d3cb,
+          grid: 0xc2bfb7,
+          plaza: 0xe6e3dc
+        };
+      }
+      return {
+        ink: 0x0b0b0a,
+        paper: 0xefede7,
+        sparkle: 0xb23a48,
+        curb: 0xbfb7a3,
+        grid: 0xc4c1b9,
+        plaza: 0xd8d1bd
+      };
+    }
+
+    function sync3DMaterialsWithTheme() {
+      if (!spk3D.envMaterials.curb) return;
+      const c = getThemeHexColors();
+      spk3D.envMaterials.curb.color.setHex(c.curb);
+      spk3D.envMaterials.grid.color.setHex(c.grid);
+      spk3D.envMaterials.coping.color.setHex(c.ink);
+      if (spk3D.envMaterials.plaza) {
+        spk3D.envMaterials.plaza.color.setHex(c.plaza);
+      }
+      if (spk3D.scene && spk3D.scene.fog) {
+        spk3D.scene.fog.color.setHex(c.paper);
+      }
+      if (spk3D.shadowDisc) {
+        spk3D.shadowDisc.material.color.setHex(c.ink);
+      }
+    }
+
+    /* Blender Studio PMREM Environment Generator (Softbox Reflections for Cycles Look) */
+    function buildBlenderStudioEnvironment(renderer) {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      pmrem.compileEquirectangularShader();
+
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0xd8d3c8);
+
+      const topPanel = new THREE.Mesh(
+        new THREE.PlaneGeometry(14, 14),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+      );
+      topPanel.position.set(0, 7, 0);
+      topPanel.rotation.x = Math.PI / 2;
+      envScene.add(topPanel);
+
+      const keyPanel = new THREE.Mesh(
+        new THREE.PlaneGeometry(8, 8),
+        new THREE.MeshBasicMaterial({ color: 0xfff3e0, side: THREE.DoubleSide })
+      );
+      keyPanel.position.set(6, 3, 6);
+      keyPanel.lookAt(0, 0, 0);
+      envScene.add(keyPanel);
+
+      const rimPanel = new THREE.Mesh(
+        new THREE.PlaneGeometry(8, 8),
+        new THREE.MeshBasicMaterial({ color: 0xdbe8ff, side: THREE.DoubleSide })
+      );
+      rimPanel.position.set(-6, 4, -5);
+      rimPanel.lookAt(0, 0, 0);
+      envScene.add(rimPanel);
+
+      const floorBounce = new THREE.Mesh(
+        new THREE.PlaneGeometry(20, 20),
+        new THREE.MeshBasicMaterial({ color: 0x9e9488, side: THREE.DoubleSide })
+      );
+      floorBounce.position.set(0, -5, 0);
+      floorBounce.rotation.x = -Math.PI / 2;
+      envScene.add(floorBounce);
+
+      const envRT = pmrem.fromScene(envScene, 0.04);
+      pmrem.dispose();
+      return envRT.texture;
+    }
+
+    /* High-Detail Procedural Textures for Blender Materials */
+    function createPlaidShirtTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = '#c45b40';
+      ctx.fillRect(0, 0, 512, 512);
+
+      const step = 32;
+      for (let i = 0; i < 512; i += step) {
+        ctx.fillStyle = 'rgba(246, 238, 224, 0.82)';
+        ctx.fillRect(i, 0, 3, 512);
+        ctx.fillRect(i + 7, 0, 2, 512);
+        ctx.fillRect(0, i, 512, 3);
+        ctx.fillRect(0, i + 7, 512, 2);
+
+        ctx.fillStyle = 'rgba(62, 30, 22, 0.42)';
+        ctx.fillRect(i + 16, 0, 4, 512);
+        ctx.fillRect(0, i + 16, 512, 4);
+      }
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.09)';
+      for (let y = 0; y < 512; y += 2) {
+        ctx.fillRect(0, y, 512, 1);
+      }
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    function createWovenBumpTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#808080';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let y = 0; y < 256; y += 2) {
+        for (let x = 0; x < 256; x += 2) {
+          const v = ((x + y) % 4 === 0) ? 148 : 108;
+          ctx.fillStyle = `rgb(${v},${v},${v})`;
+          ctx.fillRect(x, y, 2, 2);
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(8, 8);
+      return tex;
+    }
+
+    function createGripTapeTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#151515';
+      ctx.fillRect(0, 0, 512, 256);
+
+      for (let i = 0; i < 16000; i++) {
+        const x = Math.random() * 512;
+        const y = Math.random() * 256;
+        const g = Math.floor(18 + Math.random() * 44);
+        ctx.fillStyle = `rgb(${g},${g},${g})`;
+        ctx.fillRect(x, y, 1.5, 1.5);
+      }
+
+      ctx.fillStyle = '#d8a566';
+      ctx.fillRect(390, 12, 5, 232);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    function createDeckBottomTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 256;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = '#efede7';
+      ctx.fillRect(0, 0, 512, 256);
+
+      ctx.fillStyle = '#0b0b0a';
+      ctx.beginPath();
+      ctx.moveTo(85, 0);
+      ctx.lineTo(150, 0);
+      ctx.lineTo(100, 256);
+      ctx.lineTo(35, 256);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#b23a48';
+      ctx.beginPath();
+      ctx.moveTo(165, 0);
+      ctx.lineTo(198, 0);
+      ctx.lineTo(148, 256);
+      ctx.lineTo(115, 256);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(320, 122);
+      ctx.font = 'italic 900 30px "Archivo Black", Impact, sans-serif';
+      ctx.fillStyle = '#0b0b0a';
+      ctx.textAlign = 'center';
+      ctx.fillText('STUDIO', 0, -16);
+      ctx.fillText('PINGGIR KASUR', 0, 18);
+      ctx.restore();
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    function createPlyEdgeTexture() {
+      const c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 64;
+      const ctx = c.getContext('2d');
+      const plies = ['#e2b478', '#b23a48', '#d9a464', '#1c1b1a', '#d9a464', '#b23a48', '#e2b478'];
+      const h = 64 / plies.length;
+      plies.forEach((col, idx) => {
+        ctx.fillStyle = col;
+        ctx.fillRect(0, idx * h, 64, h + 1);
+      });
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      return tex;
+    }
+
+    function paintCharacterFace(canvas, expr = 'default') {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, 1024, 1024);
+
+      // Warm peach subsurface skin tone
+      ctx.fillStyle = '#f2c4a5';
+      ctx.fillRect(0, 0, 1024, 1024);
+
+      // Subsurface cheek & nose blush
+      const cheekGradL = ctx.createRadialGradient(408, 560, 10, 408, 560, 96);
+      cheekGradL.addColorStop(0, 'rgba(226, 114, 90, 0.44)');
+      cheekGradL.addColorStop(1, 'rgba(226, 114, 90, 0)');
+      ctx.fillStyle = cheekGradL;
+      ctx.fillRect(300, 456, 230, 230);
+
+      const cheekGradR = ctx.createRadialGradient(616, 560, 10, 616, 560, 96);
+      cheekGradR.addColorStop(0, 'rgba(226, 114, 90, 0.44)');
+      cheekGradR.addColorStop(1, 'rgba(226, 114, 90, 0)');
+      ctx.fillStyle = cheekGradR;
+      ctx.fillRect(500, 456, 230, 230);
+
+      const noseWarm = ctx.createRadialGradient(512, 548, 6, 512, 548, 46);
+      noseWarm.addColorStop(0, 'rgba(218, 112, 92, 0.35)');
+      noseWarm.addColorStop(1, 'rgba(218, 112, 92, 0)');
+      ctx.fillStyle = noseWarm;
+      ctx.fillRect(450, 490, 124, 124);
+
+      // High-res fine mustache & chin/jaw stubble matching 1000323240.png
+      ctx.fillStyle = 'rgba(38, 25, 20, 0.68)';
+      for (let i = -52; i <= 52; i += 4.2) {
+        if (Math.abs(i) < 5.5) continue;
+        ctx.fillRect(512 + i, 622 + Math.abs(i) * 0.14, 2.2, 9.5);
+      }
+      for (let y = 684; y <= 754; y += 6.2) {
+        const span = 60 - (y - 684) * 0.46;
+        for (let x = -span; x <= span; x += 6.8) {
+          ctx.fillRect(512 + x + ((y % 11) * 0.3), y, 2.2, 4.4);
+        }
+      }
+
+      // Soft lip shading (3D lip geometry sits on top for true depth)
+      ctx.fillStyle = 'rgba(202, 110, 94, 0.36)';
+      ctx.beginPath();
+      ctx.ellipse(512, 656, 42, 14, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (expr === 'happy') {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(454, 646);
+        ctx.quadraticCurveTo(512, 694, 570, 646);
+        ctx.quadraticCurveTo(512, 656, 454, 646);
+        ctx.fill();
+      } else if (expr === 'surprised') {
+        ctx.fillStyle = '#6e2e28';
+        ctx.beginPath();
+        ctx.ellipse(512, 660, 22, 28, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function createCharacterFaceTexture() {
+      const c = document.createElement('canvas');
+      c.width = 1024;
+      c.height = 1024;
+      paintCharacterFace(c, 'default');
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 4;
+      spk3D.faceCanvas = c;
+      spk3D.faceTexture = tex;
+      return tex;
+    }
+
+    function createIrisTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext('2d');
+      const grad = ctx.createRadialGradient(128, 128, 18, 128, 128, 124);
+      grad.addColorStop(0, '#2a1106');
+      grad.addColorStop(0.45, '#5b2b12');
+      grad.addColorStop(0.82, '#3d1a09');
+      grad.addColorStop(1, '#1a0a04');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 256, 256);
+
+      ctx.strokeStyle = 'rgba(148, 84, 42, 0.34)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 48; i++) {
+        const a = (i / 48) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(128 + Math.cos(a) * 34, 128 + Math.sin(a) * 34);
+        ctx.lineTo(128 + Math.cos(a) * 116, 128 + Math.sin(a) * 116);
+        ctx.stroke();
+      }
+      return new THREE.CanvasTexture(c);
+    }
+
+    function createTaperedHairLock(points, maxRadius, tubularSegs, radialSegs, material) {
+      const curve = new THREE.CatmullRomCurve3(points);
+      const geom = new THREE.TubeGeometry(curve, tubularSegs, 1, radialSegs, false);
+      const pos = geom.attributes.position;
+      const center = new THREE.Vector3();
+      const v = new THREE.Vector3();
+
+      for (let i = 0; i <= tubularSegs; i++) {
+        const u = i / tubularSegs;
+        curve.getPointAt(u, center);
+        const taper = Math.max(0.04, Math.sin(Math.pow(u, 0.78) * Math.PI)) * maxRadius;
+        for (let j = 0; j <= radialSegs; j++) {
+          const idx = i * (radialSegs + 1) + j;
+          v.fromBufferAttribute(pos, idx);
+          v.sub(center).multiplyScalar(taper).add(center);
+          pos.setXYZ(idx, v.x, v.y, v.z);
+        }
+      }
+      geom.computeVertexNormals();
+      const mesh = new THREE.Mesh(geom, material);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      return mesh;
+    }
+
+    function createSculptedSneaker(isLeft, matShoeSide, matShoeBlack, matShoeWhite) {
+      const side = isLeft ? 1 : -1;
+      const shoeGroup = new THREE.Group();
+
+      // Curved Vulcanized Rubber Outsole & Midsole
+      const soleShape = new THREE.Shape();
+      const sw = 0.074;
+      const sl = 0.150;
+      const sr = 0.042;
+      soleShape.moveTo(-sw + sr, -sl);
+      soleShape.lineTo(sw - sr, -sl);
+      soleShape.quadraticCurveTo(sw, -sl, sw, -sl + sr);
+      soleShape.lineTo(sw, sl - sr);
+      soleShape.quadraticCurveTo(sw, sl, sw - sr, sl);
+      soleShape.lineTo(-sw + sr, sl);
+      soleShape.quadraticCurveTo(-sw, sl, -sw, sl - sr);
+      soleShape.lineTo(-sw, -sl + sr);
+      soleShape.quadraticCurveTo(-sw, -sl, -sw + sr, -sl);
+
+      const soleGeom = new THREE.ExtrudeGeometry(soleShape, {
+        depth: 0.026,
+        bevelEnabled: true,
+        bevelThickness: 0.006,
+        bevelSize: 0.005,
+        bevelSegments: 3
+      });
+      soleGeom.rotateX(Math.PI / 2);
+      soleGeom.center();
+
+      const sole = new THREE.Mesh(soleGeom, matShoeWhite);
+      sole.position.y = -0.017;
+      sole.castShadow = true;
+      shoeGroup.add(sole);
+
+      const foxing = new THREE.Mesh(soleGeom, matShoeBlack);
+      foxing.scale.set(1.015, 0.22, 1.015);
+      foxing.position.y = -0.013;
+      shoeGroup.add(foxing);
+
+      // Sculpted Rounded Canvas Upper (Deformed Sphere — zero boxy edges)
+      const upperGeom = new THREE.SphereGeometry(0.082, 28, 20);
+      const uPos = upperGeom.attributes.position;
+      for (let i = 0; i < uPos.count; i++) {
+        let ux = uPos.getX(i);
+        let uy = uPos.getY(i);
+        let uz = uPos.getZ(i);
+        if (uy < 0) uy *= 0.25;
+        ux *= 0.88;
+        uz *= 1.62;
+        if (uz > 0.04) uy *= 0.72;
+        uPos.setXYZ(i, ux, uy, uz);
+      }
+      upperGeom.computeVertexNormals();
+      const upperMesh = new THREE.Mesh(upperGeom, matShoeSide);
+      upperMesh.position.set(0, 0.004, -0.012);
+      upperMesh.castShadow = true;
+      shoeGroup.add(upperMesh);
+
+      // Padded Sneaker Collar Ring
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.056, 0.014, 12, 24), matShoeBlack);
+      collar.rotation.x = Math.PI / 2 - 0.18;
+      collar.scale.set(0.92, 1.25, 1.0);
+      collar.position.set(0, 0.072, -0.052);
+      shoeGroup.add(collar);
+
+      // Rubber Toe Cap
+      const toeCap = new THREE.Mesh(new THREE.SphereGeometry(0.068, 22, 16), matShoeWhite);
+      toeCap.position.set(0, 0.015, 0.094);
+      toeCap.scale.set(1.02, 0.62, 1.15);
+      shoeGroup.add(toeCap);
+
+      // Criss-Cross White Shoelaces
+      [0.014, 0.036, 0.058, 0.078].forEach((lz, idx) => {
+        const lace = new THREE.Mesh(new THREE.CylinderGeometry(0.0065, 0.0065, 0.078 - idx * 0.004, 10), matShoeWhite);
+        lace.rotation.z = Math.PI / 2;
+        lace.rotation.y = (idx % 2 === 0 ? 1 : -1) * 0.18;
+        lace.position.set(0, 0.068 - idx * 0.009, lz - 0.018);
+        shoeGroup.add(lace);
+      });
+
+      // Crisp 3D White Star Emblem on Outer Side
+      const starShape = new THREE.Shape();
+      for (let i = 0; i < 5; i++) {
+        const aOuter = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+        const aInner = aOuter + Math.PI / 5;
+        const rx = Math.cos(aOuter) * 0.022;
+        const ry = Math.sin(aOuter) * 0.022;
+        const ix = Math.cos(aInner) * 0.009;
+        const iy = Math.sin(aInner) * 0.009;
+        if (i === 0) starShape.moveTo(rx, ry);
+        else starShape.lineTo(rx, ry);
+        starShape.lineTo(ix, iy);
+      }
+      starShape.closePath();
+      const starGeom = new THREE.ShapeGeometry(starShape);
+      const starPatch = new THREE.Mesh(starGeom, matShoeWhite);
+      starPatch.rotation.y = side * (Math.PI / 2);
+      starPatch.position.set(side * 0.072, 0.036, -0.026);
+      shoeGroup.add(starPatch);
+
+      return shoeGroup;
+    }
+
+    function createSneakerSideTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 128;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = '#181818';
+      ctx.fillRect(0, 0, 256, 128);
+
+      ctx.strokeStyle = 'rgba(244, 242, 236, 0.55)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 4]);
+      ctx.strokeRect(10, 12, 236, 104);
+      ctx.setLineDash([]);
+
+      return new THREE.CanvasTexture(c);
+    }
+
+    /* Sculpted 7-Ply Concave Popsicle Skateboard Deck Builder */
+    function buildRealSkateboardDeck(matGrip, matBottom, matPlyEdge) {
+      const deckGroup = new THREE.Group();
+      const length = 1.78;
+      const width = 0.56;
+      const thickness = 0.05;
+      const segX = 48;
+      const segZ = 20;
+
+      function evalDeckSurface(u, v) {
+        const x = (u - 0.5) * length;
+        const absX = Math.abs(x);
+        const flatSpan = 0.49;
+        const tipSpan = length * 0.5 - flatSpan;
+        let halfW = width * 0.5;
+        if (absX > flatSpan) {
+          const s = Math.min(1, (absX - flatSpan) / tipSpan);
+          halfW = width * 0.5 * Math.sqrt(Math.max(0.0004, 1 - Math.pow(s, 2.15)));
+        }
+        const z = (v - 0.5) * 2 * halfW;
+
+        let yKick = 0;
+        if (absX > 0.46) {
+          const d = absX - 0.46;
+          yKick = 0.36 * d * d;
+        }
+
+        const taper = Math.max(0, 1 - Math.pow(Math.max(0, (absX - 0.51) / 0.38), 2));
+        const zNorm = halfW > 0.01 ? z / (width * 0.5) : 0;
+        const yConcave = 0.026 * zNorm * zNorm * taper;
+
+        return { x, y: yKick + yConcave, z, halfW };
+      }
+
+      // 1. Top Grip Tape Surface
+      const topGeom = new THREE.PlaneGeometry(1, 1, segX, segZ);
+      topGeom.rotateX(-Math.PI / 2);
+      const topPos = topGeom.attributes.position;
+      const topUv = topGeom.attributes.uv;
+      for (let i = 0; i < topPos.count; i++) {
+        const u = topUv.getX(i);
+        const v = topUv.getY(i);
+        const pt = evalDeckSurface(u, 1 - v);
+        topPos.setXYZ(i, pt.x, pt.y + thickness * 0.5, pt.z);
+      }
+      topGeom.computeVertexNormals();
+      const topMesh = new THREE.Mesh(topGeom, matGrip);
+      topMesh.castShadow = true;
+      topMesh.receiveShadow = true;
+      deckGroup.add(topMesh);
+
+      // 2. Bottom Lacquered Graphic Surface
+      const botGeom = new THREE.PlaneGeometry(1, 1, segX, segZ);
+      botGeom.rotateX(Math.PI / 2);
+      const botPos = botGeom.attributes.position;
+      const botUv = botGeom.attributes.uv;
+      for (let i = 0; i < botPos.count; i++) {
+        const u = botUv.getX(i);
+        const v = botUv.getY(i);
+        const pt = evalDeckSurface(u, v);
+        botPos.setXYZ(i, pt.x, pt.y - thickness * 0.5, pt.z);
+      }
+      botGeom.computeVertexNormals();
+      const botMesh = new THREE.Mesh(botGeom, matBottom);
+      botMesh.castShadow = true;
+      deckGroup.add(botMesh);
+
+      // 3. 7-Ply Laminated Wood Perimeter Ribbon
+      const perimeterPts = [];
+      for (let i = 0; i <= segX; i++) perimeterPts.push({ u: i / segX, v: 1 });
+      for (let j = 1; j <= segZ; j++) perimeterPts.push({ u: 1, v: 1 - j / segZ });
+      for (let i = segX - 1; i >= 0; i--) perimeterPts.push({ u: i / segX, v: 0 });
+      for (let j = segZ - 1; j >= 0; j--) perimeterPts.push({ u: 0, v: j / segZ });
+
+      const sideVerts = [];
+      const sideUvs = [];
+      const sideIndices = [];
+      perimeterPts.forEach((uvPt, idx) => {
+        const pt = evalDeckSurface(uvPt.u, uvPt.v);
+        sideVerts.push(pt.x, pt.y + thickness * 0.5, pt.z);
+        sideUvs.push(idx * 0.25, 1);
+        sideVerts.push(pt.x, pt.y - thickness * 0.5, pt.z);
+        sideUvs.push(idx * 0.25, 0);
+        if (idx < perimeterPts.length - 1) {
+          const a = idx * 2;
+          const b = a + 1;
+          const c = a + 2;
+          const d = a + 3;
+          sideIndices.push(a, b, c, b, d, c);
+        }
+      });
+
+      const sideGeom = new THREE.BufferGeometry();
+      sideGeom.setAttribute('position', new THREE.Float32BufferAttribute(sideVerts, 3));
+      sideGeom.setAttribute('uv', new THREE.Float32BufferAttribute(sideUvs, 2));
+      sideGeom.setIndex(sideIndices);
+      sideGeom.computeVertexNormals();
+      const sideMesh = new THREE.Mesh(sideGeom, matPlyEdge);
+      sideMesh.castShadow = true;
+      deckGroup.add(sideMesh);
+
+      return deckGroup;
+    }
+
+    /* Sculpted Organic Lathe Limb Helper */
+    function createSculptedLimb(rTop, rMid, rBot, length, material) {
+      const pts = [
+        new THREE.Vector2(0.001, 0),
+        new THREE.Vector2(rTop, -length * 0.06),
+        new THREE.Vector2(rMid, -length * 0.5),
+        new THREE.Vector2(rBot, -length * 0.94),
+        new THREE.Vector2(0.001, -length)
+      ];
+      const geom = new THREE.LatheGeometry(pts, 24);
+      const mesh = new THREE.Mesh(geom, material);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      return mesh;
+    }
+
+    /* Sculpted 5-Fingered Stylized Hand matching 1000323240.png */
+    function createStylizedHand(isLeft, matSkin) {
+      const side = isLeft ? 1 : -1;
+      const handGroup = new THREE.Group();
+
+      const palm = new THREE.Mesh(new THREE.BoxGeometry(0.068, 0.072, 0.036), matSkin);
+      palm.position.y = -0.034;
+      palm.castShadow = true;
+      handGroup.add(palm);
+
+      const palmRound = new THREE.Mesh(new THREE.SphereGeometry(0.036, 16, 14), matSkin);
+      palmRound.position.y = -0.034;
+      palmRound.scale.set(1.05, 1.05, 0.65);
+      handGroup.add(palmRound);
+
+      [-0.024, -0.008, 0.008, 0.023].forEach((fx, idx) => {
+        const fLen = idx === 1 ? 0.044 : idx === 3 ? 0.032 : 0.040;
+        const finger = new THREE.Mesh(new THREE.CylinderGeometry(0.0072, 0.0062, fLen, 10), matSkin);
+        finger.position.set(fx, -0.072 - fLen * 0.42, 0.006);
+        finger.rotation.x = 0.28 + idx * 0.04;
+        finger.castShadow = true;
+        handGroup.add(finger);
+      });
+
+      const thumb = new THREE.Mesh(new THREE.CylinderGeometry(0.0085, 0.0072, 0.036, 10), matSkin);
+      thumb.position.set(side * -0.036, -0.044, 0.016);
+      thumb.rotation.set(0.35, 0, side * 0.55);
+      thumb.castShadow = true;
+      handGroup.add(thumb);
+
+      return handGroup;
+    }
+
+    function highlightActiveTrickButton(trickKey) {
+      document.querySelectorAll('#skate-trick-grid [data-trick]').forEach((btn) => {
+        if (btn.getAttribute('data-trick') === trickKey) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+    }
+
+    function incrementTrickCounter(label) {
+      const now = Date.now();
+      if (now - spk3D.lastTrickTimestamp < 2800) {
+        spk3D.comboStreak += 1;
+      } else {
+        spk3D.comboStreak = 1;
+      }
+      spk3D.lastTrickTimestamp = now;
+      spk3D.trickCount += 1;
+
+      const el = document.getElementById('trick-combo-counter');
+      if (el) {
+        el.textContent = `TRICKS: ${String(spk3D.trickCount).padStart(2, '0')} · x${spk3D.comboStreak}`;
+      }
+      const badge = document.getElementById('trick-status-badge');
+      if (badge) {
+        const comboTag = spk3D.comboStreak > 1 ? ` [COMBO x${spk3D.comboStreak}]` : '';
+        badge.innerHTML = `<span class="spk-sparkle">✦</span> ${label}${comboTag}`;
+      }
+    }
+
+    function spawn3DSparks(count = 14, origin = new THREE.Vector3(0, -0.78, 0), isRed = true) {
+      if (!spk3D.worldGroup) return;
+      const geom = new THREE.OctahedronGeometry(0.042, 0);
+      for (let i = 0; i < count; i++) {
+        const mat = new THREE.MeshBasicMaterial({
+          color: isRed && i % 2 === 0 ? getThemeHexColors().sparkle : getThemeHexColors().ink
+        });
+        const spark = new THREE.Mesh(geom, mat);
+        spark.position.copy(origin);
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.4 + Math.random() * 2.4;
+        spk3D.worldGroup.add(spark);
+        spk3D.sparks.push({
+          mesh: spark,
+          vel: new THREE.Vector3(
+            Math.cos(angle) * speed - 1.1,
+            1.4 + Math.random() * 2.3,
+            Math.sin(angle) * speed
+          ),
+          life: 1.0
+        });
+      }
+    }
+
+    function init3DStudioRig() {
+      const canvas = document.getElementById('spk-3d-canvas');
+      const wrapper = document.getElementById('canvas-stage-wrapper');
+      if (!canvas || !wrapper || typeof THREE === 'undefined') return;
+
+      const width = wrapper.clientWidth || 440;
+      const height = wrapper.clientHeight || 400;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 100);
+      camera.position.set(0, 0.72, 4.55);
+      camera.lookAt(0, 0.28, 0);
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true
+      });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.10;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      try {
+        const studioEnvMap = buildBlenderStudioEnvironment(renderer);
+        scene.environment = studioEnvMap;
+      } catch (err) {
+        console.warn('Studio environment fallback active:', err);
+      }
+
+      const colors = getThemeHexColors();
+
+      // Blender Cycles 3-Point Studio Lighting with Soft Shadow Casting
+      const hemiLight = new THREE.HemisphereLight(0xfff9f0, 0x8a8175, 0.85);
+      scene.add(hemiLight);
+
+      const keyLight = new THREE.DirectionalLight(0xfff5e6, 1.35);
+      keyLight.position.set(3.8, 6.8, 4.8);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.width = 1024;
+      keyLight.shadow.mapSize.height = 1024;
+      keyLight.shadow.camera.near = 1;
+      keyLight.shadow.camera.far = 18;
+      const d = 2.6;
+      keyLight.shadow.camera.left = -d;
+      keyLight.shadow.camera.right = d;
+      keyLight.shadow.camera.top = d;
+      keyLight.shadow.camera.bottom = -d;
+      keyLight.shadow.bias = -0.0005;
+      scene.add(keyLight);
+
+      const fillLight = new THREE.DirectionalLight(0xe6f0ff, 0.50);
+      fillLight.position.set(-5.0, 3.2, 4.0);
+      scene.add(fillLight);
+
+      const rimLight = new THREE.DirectionalLight(0xffffff, 0.80);
+      rimLight.position.set(-2.2, 4.8, -5.2);
+      scene.add(rimLight);
+
+      const worldGroup = new THREE.Group();
+      scene.add(worldGroup);
+
+      /* 1. Concrete Skate Plaza Ground & Coping Curb */
+      const groundY = -0.94;
+      const trackGroup = new THREE.Group();
+      trackGroup.position.y = groundY;
+      worldGroup.add(trackGroup);
+
+      const matPlaza = new THREE.MeshStandardMaterial({ color: colors.plaza, roughness: 0.92 });
+      const matCurb = new THREE.MeshStandardMaterial({ color: colors.curb, roughness: 0.86 });
+      const matGrid = new THREE.MeshBasicMaterial({ color: colors.grid });
+      const matCoping = new THREE.MeshStandardMaterial({ color: colors.ink, metalness: 0.78, roughness: 0.22 });
+      spk3D.envMaterials = { plaza: matPlaza, curb: matCurb, grid: matGrid, coping: matCoping };
+
+      scene.fog = new THREE.FogExp2(colors.paper, 0.068);
+
+      const plazaFloor = new THREE.Mesh(new THREE.CircleGeometry(6.5, 64), matPlaza);
+      plazaFloor.rotation.x = -Math.PI / 2;
+      plazaFloor.position.y = -0.002;
+      plazaFloor.receiveShadow = true;
+      trackGroup.add(plazaFloor);
+
+      /* SPK: dark asphalt rolling surface — separates the rig from the paper backdrop */
+      const asphaltTex = (() => {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 256;
+        const g = c.getContext('2d');
+        g.fillStyle = '#2f3033'; g.fillRect(0, 0, 512, 256);
+        for (let i = 0; i < 9000; i++) {
+          const v = 30 + Math.floor(Math.random() * 60);
+          g.fillStyle = `rgba(${v},${v},${v + 4},${0.25 + Math.random() * 0.4})`;
+          g.fillRect(Math.random() * 512, Math.random() * 256, 1.6, 1.6);
+        }
+        g.fillStyle = 'rgba(238,236,230,0.5)';
+        g.fillRect(0, 10, 512, 5); g.fillRect(0, 241, 512, 5);
+        const t = new THREE.CanvasTexture(c);
+        t.wrapS = t.wrapT = THREE.RepeatWrapping;
+        t.repeat.set(2, 1);
+        t.anisotropy = 4;
+        return t;
+      })();
+      const asphalt = new THREE.Mesh(
+        new THREE.BoxGeometry(7.4, 0.06, 3.4),
+        new THREE.MeshStandardMaterial({ map: asphaltTex, color: 0x8a8a8a, roughness: 0.98 })
+      );
+      asphalt.position.y = -0.028;
+      asphalt.receiveShadow = true;
+      trackGroup.add(asphalt);
+
+      const railLine = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.008, 0.025), matGrid);
+      trackGroup.add(railLine);
+
+      for (let i = -8; i <= 8; i++) {
+        const tie = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.008, 0.55), matGrid);
+        tie.position.set(i * 0.42, 0.001, 0);
+        trackGroup.add(tie);
+        spk3D.trackLines.push(tie);
+      }
+
+      const curbGroup = new THREE.Group();
+      curbGroup.position.set(0, 0.21, 0.95);
+      const curbBlock = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.40, 0.56), matCurb);
+      curbBlock.castShadow = true;
+      curbBlock.receiveShadow = true;
+      curbGroup.add(curbBlock);
+      const copingRail = new THREE.Mesh(new THREE.BoxGeometry(6.22, 0.04, 0.06), matCoping);
+      copingRail.position.set(0, 0.19, -0.26);
+      copingRail.castShadow = true;
+      curbGroup.add(copingRail);
+      trackGroup.add(curbGroup);
+
+      /* SPK: steel grind rail, like the hero reference */
+      const matSteel = new THREE.MeshStandardMaterial({ color: 0x878d94, metalness: 0.9, roughness: 0.38 });
+      const railGroup = new THREE.Group();
+      railGroup.position.set(0, 0, 0.58);
+      const railTube = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 3.1, 20), matSteel);
+      railTube.rotation.z = Math.PI / 2;
+      railTube.position.y = 0.145;
+      railTube.castShadow = true;
+      railGroup.add(railTube);
+      [-1.15, 1.15].forEach((lx) => {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.115, 12), matSteel);
+        leg.position.set(lx, 0.057, 0);
+        leg.castShadow = true;
+        railGroup.add(leg);
+        const foot = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.018, 0.17), matSteel);
+        foot.position.set(lx, 0.009, 0);
+        foot.castShadow = true;
+        railGroup.add(foot);
+      });
+      trackGroup.add(railGroup);
+      spk3D.railGroup = railGroup;
+
+      /* 2. Ground Contact Ambient Occlusion Disc */
+      const shadowDisc = new THREE.Mesh(
+        new THREE.CircleGeometry(1.12, 36),
+        new THREE.MeshBasicMaterial({
+          color: colors.ink,
+          transparent: true,
+          opacity: 0.22,
+          depthWrite: false
+        })
+      );
+      shadowDisc.rotation.x = -Math.PI / 2;
+      shadowDisc.position.set(0, groundY + 0.004, 0);
+      worldGroup.add(shadowDisc);
+      spk3D.shadowDisc = shadowDisc;
+
+      /* 3. Root Motion Group (Jump Y & Curb Slide Z) */
+      const positionGroup = new THREE.Group();
+      worldGroup.add(positionGroup);
+
+      /* 4. REAL 7-PLY CONCAVE WOODEN SKATEBOARD (Deck top sits at Y = -0.693) */
+      const boardYawGroup = new THREE.Group();
+      const boardPitchGroup = new THREE.Group();
+      const boardRollGroup = new THREE.Group();
+      boardYawGroup.position.y = -0.71;
+      positionGroup.add(boardYawGroup);
+      boardYawGroup.add(boardPitchGroup);
+      boardPitchGroup.add(boardRollGroup);
+
+      const gripTex = createGripTapeTexture();
+      const matGripTape = new THREE.MeshStandardMaterial({
+        map: gripTex,
+        bumpMap: gripTex,
+        bumpScale: 0.008,
+        roughness: 0.96
+      });
+      const matDeckBottom = new THREE.MeshPhysicalMaterial({
+        map: createDeckBottomTexture(),
+        roughness: 0.24,
+        clearcoat: 0.75,
+        clearcoatRoughness: 0.15
+      });
+      const matPlyEdge = new THREE.MeshStandardMaterial({
+        map: createPlyEdgeTexture(),
+        roughness: 0.52
+      });
+      const matTruckMetal = new THREE.MeshPhysicalMaterial({
+        color: 0xd4d8dc,
+        metalness: 0.90,
+        roughness: 0.20,
+        clearcoat: 0.35
+      });
+      const matBushingRed = new THREE.MeshPhysicalMaterial({
+        color: 0xb23a48,
+        roughness: 0.34,
+        clearcoat: 0.55
+      });
+      const matWheelUrethane = new THREE.MeshPhysicalMaterial({
+        color: 0x17181a,
+        roughness: 0.30,
+        clearcoat: 0.48,
+        clearcoatRoughness: 0.22
+      });
+
+      const realDeck = buildRealSkateboardDeck(matGripTape, matDeckBottom, matPlyEdge);
+      boardRollGroup.add(realDeck);
+
+      const boltGeom = new THREE.CylinderGeometry(0.011, 0.011, 0.006, 8);
+      [-0.45, 0.45].forEach((tx) => {
+        [-0.068, 0.068].forEach((bx) => {
+          [-0.052, 0.052].forEach((bz) => {
+            const bolt = new THREE.Mesh(boltGeom, matTruckMetal);
+            bolt.position.set(tx + bx, 0.019, bz);
+            boardRollGroup.add(bolt);
+          });
+        });
+      });
+
+      [-0.45, 0.45].forEach((tx) => {
+        const dir = tx > 0 ? 1 : -1;
+        const truckAssembly = new THREE.Group();
+        truckAssembly.position.set(tx, -0.017, 0);
+
+        const baseplate = new THREE.Mesh(new THREE.BoxGeometry(0.185, 0.022, 0.155), matTruckMetal);
+        baseplate.position.y = -0.011;
+        baseplate.castShadow = true;
+        truckAssembly.add(baseplate);
+
+        const pivotCup = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.028, 0.075, 14), matTruckMetal);
+        pivotCup.position.set(dir * 0.048, -0.052, 0);
+        pivotCup.rotation.z = dir * -0.45;
+        truckAssembly.add(pivotCup);
+
+        const kingpinGroup = new THREE.Group();
+        kingpinGroup.position.set(dir * -0.015, -0.022, 0);
+        kingpinGroup.rotation.z = dir * 0.28;
+
+        const kingpin = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.115, 12), matTruckMetal);
+        kingpin.position.y = -0.055;
+        kingpinGroup.add(kingpin);
+
+        const botBushing = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.038, 0.034, 16), matBushingRed);
+        botBushing.position.y = -0.032;
+        kingpinGroup.add(botBushing);
+
+        const topBushing = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.036, 0.030, 16), matBushingRed);
+        topBushing.position.y = -0.082;
+        kingpinGroup.add(topBushing);
+
+        const kingpinNut = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.016, 6), matTruckMetal);
+        kingpinNut.position.y = -0.104;
+        kingpinGroup.add(kingpinNut);
+
+        truckAssembly.add(kingpinGroup);
+
+        const hanger = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.82, 16), matTruckMetal);
+        hanger.rotation.x = Math.PI / 2;
+        hanger.position.y = -0.105;
+        hanger.castShadow = true;
+        truckAssembly.add(hanger);
+
+        const hangerCenterYoke = new THREE.Mesh(new THREE.SphereGeometry(0.044, 16, 14), matTruckMetal);
+        hangerCenterYoke.position.set(0, -0.095, 0);
+        hangerCenterYoke.scale.set(1.1, 0.9, 1.35);
+        truckAssembly.add(hangerCenterYoke);
+
+        [-0.28, 0.28].forEach((wz) => {
+          const wheelUnit = new THREE.Group();
+          wheelUnit.position.set(0, -0.084, wz);
+          wheelUnit.scale.set(1.18, 1.18, 1.18);
+
+          const wPts = [
+            new THREE.Vector2(0.042, -0.046),
+            new THREE.Vector2(0.104, -0.046),
+            new THREE.Vector2(0.116, -0.030),
+            new THREE.Vector2(0.116, 0.030),
+            new THREE.Vector2(0.104, 0.046),
+            new THREE.Vector2(0.042, 0.046)
+          ];
+          const wheelGeom = new THREE.LatheGeometry(wPts, 28);
+          wheelGeom.rotateX(Math.PI / 2);
+          const tire = new THREE.Mesh(wheelGeom, matWheelUrethane);
+          tire.castShadow = true;
+          wheelUnit.add(tire);
+
+          const bearing = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.044, 0.096, 18), matTruckMetal);
+          bearing.rotation.x = Math.PI / 2;
+          wheelUnit.add(bearing);
+
+          const axleNut = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.019, 0.112, 6), matTruckMetal);
+          axleNut.rotation.x = Math.PI / 2;
+          wheelUnit.add(axleNut);
+
+          truckAssembly.add(wheelUnit);
+          spk3D.wheels.push(wheelUnit);
+        });
+
+        boardRollGroup.add(truckAssembly);
+      });
+
+      /* 5. SCULPTED BLENDER-STYLE 3D CHARACTER (1000323240.png) */
+      const wovenBump = createWovenBumpTexture();
+      const matSkin = new THREE.MeshPhysicalMaterial({
+        color: 0xf2c4a5,
+        roughness: 0.44,
+        clearcoat: 0.18,
+        clearcoatRoughness: 0.50
+      });
+      const matFace = new THREE.MeshPhysicalMaterial({
+        map: createCharacterFaceTexture(),
+        roughness: 0.44,
+        clearcoat: 0.18,
+        clearcoatRoughness: 0.50
+      });
+      const matHair = new THREE.MeshPhysicalMaterial({
+        color: 0x1f1511,
+        bumpMap: wovenBump,
+        bumpScale: 0.004,
+        roughness: 0.48,
+        clearcoat: 0.30,
+        clearcoatRoughness: 0.38
+      });
+      const matPlaidShirt = new THREE.MeshStandardMaterial({
+        map: createPlaidShirtTexture(),
+        bumpMap: wovenBump,
+        bumpScale: 0.004,
+        roughness: 0.72
+      });
+      const matKhakiPants = new THREE.MeshStandardMaterial({
+        color: 0x7b6f5e,
+        bumpMap: wovenBump,
+        bumpScale: 0.004,
+        roughness: 0.78
+      });
+      const matShoeSide = new THREE.MeshStandardMaterial({
+        map: createSneakerSideTexture(),
+        roughness: 0.64
+      });
+      const matShoeBlack = new THREE.MeshStandardMaterial({ color: 0x181818, roughness: 0.65 });
+      const matShoeWhite = new THREE.MeshPhysicalMaterial({
+        color: 0xf5f3ed,
+        roughness: 0.36,
+        clearcoat: 0.25
+      });
+      const matGlassesFrame = new THREE.MeshPhysicalMaterial({
+        color: 0x111111,
+        roughness: 0.14,
+        metalness: 0.22,
+        clearcoat: 0.88,
+        clearcoatRoughness: 0.08
+      });
+      const matGlassesLens = new THREE.MeshPhysicalMaterial({
+        color: 0x15171b,
+        roughness: 0.05,
+        metalness: 0.38,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.04,
+        reflectivity: 1.0
+      });
+      const matSilver = new THREE.MeshPhysicalMaterial({
+        color: 0xe4e8ec,
+        metalness: 0.95,
+        roughness: 0.14,
+        clearcoat: 0.55
+      });
+
+      const skaterRoot = new THREE.Group();
+      skaterRoot.position.y = -0.692;
+      skaterRoot.rotation.y = 0.24;
+      positionGroup.add(skaterRoot);
+
+      const pelvisGroup = new THREE.Group();
+      pelvisGroup.position.y = 0.78;
+      skaterRoot.add(pelvisGroup);
+
+      const pelvisPts = [
+        new THREE.Vector2(0.001, -0.13),
+        new THREE.Vector2(0.235, -0.10),
+        new THREE.Vector2(0.245, 0.02),
+        new THREE.Vector2(0.225, 0.11),
+        new THREE.Vector2(0.001, 0.11)
+      ];
+      const pelvisMesh = new THREE.Mesh(new THREE.LatheGeometry(pelvisPts, 24), matKhakiPants);
+      pelvisMesh.castShadow = true;
+      pelvisGroup.add(pelvisMesh);
+
+      const torsoGroup = new THREE.Group();
+      torsoGroup.position.y = 0.10;
+      pelvisGroup.add(torsoGroup);
+
+      const shirtPts = [
+        new THREE.Vector2(0.001, 0.0),
+        new THREE.Vector2(0.238, 0.02),
+        new THREE.Vector2(0.225, 0.24),
+        new THREE.Vector2(0.242, 0.44),
+        new THREE.Vector2(0.150, 0.52),
+        new THREE.Vector2(0.001, 0.53)
+      ];
+      const shirtBody = new THREE.Mesh(new THREE.LatheGeometry(shirtPts, 28), matPlaidShirt);
+      shirtBody.scale.set(1.06, 1.0, 0.88);
+      shirtBody.castShadow = true;
+      torsoGroup.add(shirtBody);
+
+      const placket = new THREE.Mesh(new THREE.BoxGeometry(0.044, 0.48, 0.025), matPlaidShirt);
+      placket.position.set(0, 0.25, 0.214);
+      torsoGroup.add(placket);
+
+      [0.12, 0.24, 0.36, 0.46].forEach((by) => {
+        const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.008, 12), matShoeWhite);
+        btn.rotation.x = Math.PI / 2;
+        btn.position.set(0, by, 0.228);
+        torsoGroup.add(btn);
+      });
+
+      const chestPocket = new THREE.Mesh(new THREE.BoxGeometry(0.088, 0.098, 0.018), matPlaidShirt);
+      chestPocket.position.set(0.115, 0.34, 0.202);
+      chestPocket.rotation.y = 0.25;
+      torsoGroup.add(chestPocket);
+
+      [-1, 1].forEach((side) => {
+        const collarFlap = new THREE.Mesh(new THREE.BoxGeometry(0.118, 0.055, 0.125), matPlaidShirt);
+        collarFlap.position.set(side * 0.074, 0.515, 0.112);
+        collarFlap.rotation.set(0.36, side * -0.36, side * -0.24);
+        collarFlap.castShadow = true;
+        torsoGroup.add(collarFlap);
+      });
+
+      const neckMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.102, 0.15, 20), matSkin);
+      neckMesh.position.y = 0.56;
+      neckMesh.castShadow = true;
+      torsoGroup.add(neckMesh);
+
+      // SCULPTED STYLIZED BLENDER HEAD (1000323240.png)
+      const headGroup = new THREE.Group();
+      headGroup.position.y = 0.92;
+      headGroup.rotation.y = 0.38;
+      torsoGroup.add(headGroup);
+
+      const headGeom = new THREE.SphereGeometry(0.37, 44, 36);
+      const posAttr = headGeom.attributes.position;
+      for (let i = 0; i < posAttr.count; i++) {
+        let vx = posAttr.getX(i);
+        let vy = posAttr.getY(i);
+        let vz = posAttr.getZ(i);
+        if (vy < 0) {
+          const factor = 1 + vy * 0.25;
+          vx *= factor;
+          vz *= (1 + vy * 0.13);
+        }
+        posAttr.setXYZ(i, vx, vy, vz);
+      }
+      headGeom.computeVertexNormals();
+
+      const headSphere = new THREE.Mesh(headGeom, matFace);
+      headSphere.rotation.y = -Math.PI / 2;
+      headSphere.scale.set(0.98, 1.03, 0.98);
+      headSphere.castShadow = true;
+      headGroup.add(headSphere);
+
+      const noseTip = new THREE.Mesh(new THREE.SphereGeometry(0.038, 18, 14), matSkin);
+      noseTip.position.set(0, -0.025, 0.362);
+      noseTip.scale.set(1.14, 0.86, 1.15);
+      headGroup.add(noseTip);
+
+      [-1, 1].forEach((side) => {
+        const ear = new THREE.Mesh(new THREE.SphereGeometry(0.066, 18, 14), matSkin);
+        ear.position.set(side * 0.345, -0.02, -0.02);
+        ear.scale.set(0.52, 1.12, 0.85);
+        ear.castShadow = true;
+        headGroup.add(ear);
+      });
+
+      // Glossy Stylized Brown Eyes + Radial Iris Texture + 3D Eyelids + 3D Lips
+      const matSclera = new THREE.MeshPhysicalMaterial({ color: 0xfcfbf8, roughness: 0.14, clearcoat: 0.9 });
+      const matIris = new THREE.MeshPhysicalMaterial({
+        map: createIrisTexture(),
+        roughness: 0.10,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.06
+      });
+      const matPupil = new THREE.MeshBasicMaterial({ color: 0x0b0b0a });
+      const matCatchlight = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      const matLash = new THREE.MeshStandardMaterial({ color: 0x1a120e, roughness: 0.6 });
+      const matLip = new THREE.MeshPhysicalMaterial({ color: 0xd87f6e, roughness: 0.36, clearcoat: 0.32 });
+
+      const eyebrows = [];
+      const eyelids = [];
+
+      [-1, 1].forEach((side) => {
+        const eyeSocket = new THREE.Group();
+        eyeSocket.position.set(side * 0.130, 0.036, 0.320);
+        eyeSocket.rotation.y = side * 0.23;
+
+        const sclera = new THREE.Mesh(new THREE.SphereGeometry(0.072, 24, 18), matSclera);
+        sclera.scale.set(1.08, 1.0, 0.65);
+        eyeSocket.add(sclera);
+
+        const iris = new THREE.Mesh(new THREE.SphereGeometry(0.047, 22, 16), matIris);
+        iris.position.set(side * -0.008, 0, 0.031);
+        iris.scale.set(1, 1, 0.55);
+        eyeSocket.add(iris);
+
+        const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.025, 16, 14), matPupil);
+        pupil.position.set(side * -0.008, 0, 0.047);
+        pupil.scale.set(1, 1, 0.5);
+        eyeSocket.add(pupil);
+
+        const catchlight = new THREE.Mesh(new THREE.SphereGeometry(0.013, 12, 10), matCatchlight);
+        catchlight.position.set(side * -0.023, 0.018, 0.056);
+        eyeSocket.add(catchlight);
+
+        const lashRim = new THREE.Mesh(new THREE.TorusGeometry(0.071, 0.0065, 10, 22, Math.PI * 0.85), matLash);
+        lashRim.position.set(0, 0.005, 0.016);
+        lashRim.rotation.z = Math.PI * 0.075;
+        lashRim.scale.set(1.06, 0.96, 0.7);
+        eyeSocket.add(lashRim);
+
+        const upperLid = new THREE.Mesh(
+          new THREE.SphereGeometry(0.075, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.45),
+          matSkin
+        );
+        upperLid.scale.set(1.08, 1.0, 0.70);
+        upperLid.rotation.x = -0.35;
+        eyeSocket.add(upperLid);
+        eyelids.push(upperLid);
+
+        const brow = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.020, 0.022), matHair);
+        brow.position.set(0, 0.102, 0.032);
+        brow.rotation.z = side * -0.06;
+        eyeSocket.add(brow);
+        eyebrows.push(brow);
+
+        headGroup.add(eyeSocket);
+      });
+
+      // Sculpted 3D Upper & Lower Lips
+      const mouthGroup = new THREE.Group();
+      mouthGroup.position.set(0, -0.118, 0.348);
+      const upperLip = new THREE.Mesh(new THREE.TorusGeometry(0.034, 0.0085, 10, 20, Math.PI * 0.82), matLip);
+      upperLip.rotation.z = Math.PI * 0.09;
+      upperLip.scale.set(1.25, 0.55, 0.75);
+      mouthGroup.add(upperLip);
+
+      const lowerLip = new THREE.Mesh(new THREE.SphereGeometry(0.026, 16, 12), matLip);
+      lowerLip.position.set(0, -0.008, 0.004);
+      lowerLip.scale.set(1.45, 0.48, 0.65);
+      mouthGroup.add(lowerLip);
+      headGroup.add(mouthGroup);
+
+      spk3D.eyebrowLeft = eyebrows[0];
+      spk3D.eyebrowRight = eyebrows[1];
+      spk3D.eyelidLeft = eyelids[0];
+      spk3D.eyelidRight = eyelids[1];
+      spk3D.mouthGroup = mouthGroup;
+
+      // Sculpted Tapered Wavy Hair Groom (10 Tapered Organic Locks with Pointed Ends)
+      const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.386, 36, 30), matHair);
+      hairCap.position.set(0, 0.055, -0.048);
+      hairCap.scale.set(1.01, 1.04, 1.05);
+      hairCap.castShadow = true;
+      headGroup.add(hairCap);
+
+      const wavyLocks = [
+        [[new THREE.Vector3(-0.24, 0.32, 0.16), new THREE.Vector3(-0.06, 0.40, 0.26), new THREE.Vector3(0.14, 0.31, 0.24), new THREE.Vector3(0.24, 0.22, 0.18)], 0.084],
+        [[new THREE.Vector3(-0.28, 0.25, 0.12), new THREE.Vector3(-0.12, 0.35, 0.22), new THREE.Vector3(0.06, 0.30, 0.25), new THREE.Vector3(0.16, 0.20, 0.22)], 0.080],
+        [[new THREE.Vector3(-0.18, 0.38, 0.06), new THREE.Vector3(0.02, 0.43, 0.14), new THREE.Vector3(0.22, 0.35, 0.14), new THREE.Vector3(0.32, 0.20, 0.06)], 0.088],
+        [[new THREE.Vector3(-0.04, 0.41, -0.04), new THREE.Vector3(0.16, 0.39, 0.02), new THREE.Vector3(0.31, 0.26, -0.02), new THREE.Vector3(0.35, 0.10, -0.08)], 0.086],
+        [[new THREE.Vector3(-0.26, 0.32, 0.04), new THREE.Vector3(-0.35, 0.19, 0.02), new THREE.Vector3(-0.36, 0.05, -0.04), new THREE.Vector3(-0.32, -0.06, -0.10)], 0.078],
+        [[new THREE.Vector3(0.26, 0.32, 0.04), new THREE.Vector3(0.35, 0.19, 0.02), new THREE.Vector3(0.36, 0.05, -0.04), new THREE.Vector3(0.32, -0.06, -0.10)], 0.078],
+        [[new THREE.Vector3(-0.30, 0.26, -0.16), new THREE.Vector3(-0.10, 0.35, -0.28), new THREE.Vector3(0.12, 0.34, -0.28), new THREE.Vector3(0.30, 0.24, -0.16)], 0.115],
+        [[new THREE.Vector3(-0.31, 0.14, -0.22), new THREE.Vector3(-0.10, 0.20, -0.35), new THREE.Vector3(0.12, 0.19, -0.35), new THREE.Vector3(0.31, 0.12, -0.22)], 0.115],
+        [[new THREE.Vector3(-0.27, 0.01, -0.24), new THREE.Vector3(-0.08, 0.03, -0.36), new THREE.Vector3(0.10, 0.02, -0.36), new THREE.Vector3(0.27, 0.00, -0.24)], 0.098],
+        [[new THREE.Vector3(-0.20, -0.10, -0.25), new THREE.Vector3(0.0, -0.12, -0.32), new THREE.Vector3(0.20, -0.10, -0.25)], 0.072]
+      ];
+      wavyLocks.forEach(([pts, radius]) => {
+        const lockMesh = createTaperedHairLock(pts, radius, 22, 12, matHair);
+        headGroup.add(lockMesh);
+      });
+
+      const glassesGroup = new THREE.Group();
+      glassesGroup.position.set(0, 0.262, 0.262);
+      glassesGroup.rotation.x = -0.45;
+      headGroup.add(glassesGroup);
+
+      const frameShape = new THREE.Shape();
+      const fw = 0.074;
+      const fh = 0.045;
+      const fr = 0.016;
+      frameShape.moveTo(-fw + fr, -fh);
+      frameShape.lineTo(fw - fr, -fh);
+      frameShape.quadraticCurveTo(fw, -fh, fw, -fh + fr);
+      frameShape.lineTo(fw, fh - fr);
+      frameShape.quadraticCurveTo(fw, fh, fw - fr, fh);
+      frameShape.lineTo(-fw + fr, fh);
+      frameShape.quadraticCurveTo(-fw, fh, -fw, fh - fr);
+      frameShape.lineTo(-fw, -fh + fr);
+      frameShape.quadraticCurveTo(-fw, -fh, -fw + fr, -fh);
+
+      const frameGeom = new THREE.ExtrudeGeometry(frameShape, {
+        depth: 0.016,
+        bevelEnabled: true,
+        bevelThickness: 0.005,
+        bevelSize: 0.005,
+        bevelSegments: 3
+      });
+      frameGeom.center();
+
+      [-1, 1].forEach((side) => {
+        const rim = new THREE.Mesh(frameGeom, matGlassesFrame);
+        rim.position.set(side * 0.098, 0, 0);
+        rim.rotation.y = side * 0.14;
+        rim.castShadow = true;
+        glassesGroup.add(rim);
+
+        const lens = new THREE.Mesh(new THREE.BoxGeometry(0.126, 0.072, 0.014), matGlassesLens);
+        lens.position.set(side * 0.098, 0, 0.003);
+        lens.rotation.y = side * 0.14;
+        glassesGroup.add(lens);
+
+        const hingePin = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.007, 0.005), matSilver);
+        hingePin.position.set(side * 0.162, 0.022, 0.011);
+        glassesGroup.add(hingePin);
+
+        const templeArm = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.020, 0.26), matGlassesFrame);
+        templeArm.position.set(side * 0.172, 0.015, -0.12);
+        glassesGroup.add(templeArm);
+      });
+      const noseBridge = new THREE.Mesh(new THREE.BoxGeometry(0.054, 0.020, 0.020), matGlassesFrame);
+      noseBridge.position.set(0, 0.018, 0.005);
+      glassesGroup.add(noseBridge);
+
+      function buildSkaterArm(isLeft) {
+        const side = isLeft ? 1 : -1;
+        const shoulder = new THREE.Group();
+        shoulder.position.set(side * 0.262, 0.44, 0);
+
+        const sleeve = createSculptedLimb(0.088, 0.086, 0.082, 0.19, matPlaidShirt);
+        shoulder.add(sleeve);
+
+        const upperArm = createSculptedLimb(0.060, 0.057, 0.053, 0.11, matSkin);
+        upperArm.position.y = -0.16;
+        shoulder.add(upperArm);
+
+        const elbow = new THREE.Group();
+        elbow.position.y = -0.26;
+        shoulder.add(elbow);
+
+        const forearm = createSculptedLimb(0.053, 0.048, 0.041, 0.23, matSkin);
+        elbow.add(forearm);
+
+        if (isLeft) {
+          const braceletGroup = new THREE.Group();
+          braceletGroup.position.y = -0.205;
+          for (let i = 0; i < 12; i++) {
+            const a = (i / 12) * Math.PI * 2;
+            const link = new THREE.Mesh(new THREE.TorusGeometry(0.007, 0.0024, 8, 12), matSilver);
+            link.position.set(Math.cos(a) * 0.044, 0, Math.sin(a) * 0.044);
+            link.rotation.y = -a;
+            link.rotation.x = i % 2 === 0 ? 0.35 : -0.35;
+            braceletGroup.add(link);
+          }
+          elbow.add(braceletGroup);
+        }
+
+        const hand = createStylizedHand(isLeft, matSkin);
+        hand.position.y = -0.225;
+        elbow.add(hand);
+
+        return { shoulder, elbow };
+      }
+
+      const leftArmObj = buildSkaterArm(true);
+      const rightArmObj = buildSkaterArm(false);
+      torsoGroup.add(leftArmObj.shoulder);
+      torsoGroup.add(rightArmObj.shoulder);
+
+      function buildSkaterLeg(isLeft) {
+        const side = isLeft ? 1 : -1;
+        const hip = new THREE.Group();
+        hip.position.set(side * 0.142, -0.06, 0);
+
+        const thigh = createSculptedLimb(0.110, 0.100, 0.088, 0.34, matKhakiPants);
+        hip.add(thigh);
+
+        const knee = new THREE.Group();
+        knee.position.y = -0.34;
+        hip.add(knee);
+
+        const shin = createSculptedLimb(0.088, 0.080, 0.072, 0.32, matKhakiPants);
+        knee.add(shin);
+
+        const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.073, 0.015, 12, 24), matKhakiPants);
+        cuff.rotation.x = Math.PI / 2;
+        cuff.position.y = -0.31;
+        knee.add(cuff);
+
+        const ankle = new THREE.Group();
+        ankle.position.set(0, -0.355, 0.05);
+        knee.add(ankle);
+
+        const sneaker = createSculptedSneaker(isLeft, matShoeSide, matShoeBlack, matShoeWhite);
+        ankle.add(sneaker);
+
+        return { hip, knee, ankle };
+      }
+
+      const leftLegObj = buildSkaterLeg(true);
+      const rightLegObj = buildSkaterLeg(false);
+      pelvisGroup.add(leftLegObj.hip);
+      pelvisGroup.add(rightLegObj.hip);
+
+      // Save all references
+      spk3D.scene = scene;
+      spk3D.camera = camera;
+      spk3D.renderer = renderer;
+      spk3D.worldGroup = worldGroup;
+      spk3D.positionGroup = positionGroup;
+      spk3D.boardYawGroup = boardYawGroup;
+      spk3D.boardPitchGroup = boardPitchGroup;
+      spk3D.boardRollGroup = boardRollGroup;
+      spk3D.skaterRoot = skaterRoot;
+      spk3D.pelvisGroup = pelvisGroup;
+      spk3D.torsoGroup = torsoGroup;
+      spk3D.headGroup = headGroup;
+      spk3D.glassesGroup = glassesGroup;
+      spk3D.leftShoulder = leftArmObj.shoulder;
+      spk3D.rightShoulder = rightArmObj.shoulder;
+      spk3D.leftElbow = leftArmObj.elbow;
+      spk3D.rightElbow = rightArmObj.elbow;
+      spk3D.leftHip = leftLegObj.hip;
+      spk3D.rightHip = rightLegObj.hip;
+      spk3D.leftKnee = leftLegObj.knee;
+      spk3D.rightKnee = rightLegObj.knee;
+      spk3D.leftAnkle = leftLegObj.ankle;
+      spk3D.rightAnkle = rightLegObj.ankle;
+      // SPK: swap the primitive skater for the real Tripo MCP character model once it downloads.
+      // The primitive rig stays fully functional until the GLB arrives, and remains the fallback on error.
+      if (THREE.GLTFLoader) {
+        new THREE.GLTFLoader().load('spk-skater.glb', (gltf) => {
+          const tripoModel = gltf.scene;
+          tripoModel.rotation.y = -Math.PI / 2; // Tripo exports face +X; this rig faces +Z
+          tripoModel.scale.set(1.8, 1.8, 1.8); // match the primitive skater's height
+          tripoModel.position.y = 0.9; // GLB origin is at its centre; feet belong at the skaterRoot origin
+          tripoModel.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
+          skaterRoot.add(tripoModel);
+          pelvisGroup.visible = false; // the whole primitive body hangs off pelvisGroup
+          spk3D.tripoModel = tripoModel;
+          console.info('SPK: Tripo character model loaded');
+        }, undefined, (err) => console.warn('SPK: Tripo model unavailable, keeping primitive skater', err));
+      }
+      // SPK: swap the procedural board for the real Blender-modeled board (spk-board.glb).
+      // The procedural board stays as the fallback until the GLB arrives.
+      if (THREE.GLTFLoader) {
+        new THREE.GLTFLoader().load('spk-board.glb', (gltf) => {
+          const boardModel = gltf.scene;
+          const bb = new THREE.Box3().setFromObject(boardModel);
+          const size = bb.getSize(new THREE.Vector3());
+          const s = 1.78 / size.x; // Blender board is 0.82 long; this rig's board is 1.78
+          boardModel.scale.set(s, s, s);
+          boardModel.position.y = 0.025 - 0.0055 * s; // deck top (centre) lands at +0.025, under the feet
+          const wheelMeshes = [];
+          boardModel.traverse((n) => {
+            if (n.isMesh) {
+              n.castShadow = true;
+              n.receiveShadow = true;
+              if (n.name.indexOf('Wheel_') === 0) wheelMeshes.push(n);
+            }
+          });
+          const holders = wheelMeshes.map((n) => {
+            const holder = new THREE.Group();
+            holder.position.copy(n.position);
+            n.parent.add(holder);
+            holder.add(n);
+            n.position.set(0, 0, 0);
+            return holder;
+          });
+          boardRollGroup.children.slice().forEach((c) => { c.visible = false; });
+          boardRollGroup.add(boardModel);
+          if (holders.length === 4) spk3D.wheels = holders;
+          spk3D.blenderBoard = boardModel;
+          console.info('SPK: Blender board loaded');
+        }, undefined, (err) => console.warn('SPK: Blender board unavailable, keeping procedural board', err));
+      }
+
+      spk3D.clayMaterial = new THREE.MeshStandardMaterial({
+        color: 0xd9d4ca,
+        roughness: 0.42,
+        metalness: 0.04
+      });
+
+      worldGroup.traverse((obj) => {
+        if (obj.isMesh && obj.material && obj !== shadowDisc && obj !== plazaFloor) {
+          spk3D.allMeshes.push(obj);
+          spk3D.originalMaterials.set(obj, obj.material);
+        }
+      });
+
+      /* Pointer Orbit & Click-to-Pop Controls */
+      const getCoords = (e) => {
+        if (e.touches && e.touches.length > 0) {
+          return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }
+        return { x: e.clientX, y: e.clientY };
+      };
+
+      const onPointerDown = (e) => {
+        spk3D.isDragging = true;
+        spk3D.dragMoved = false;
+        spk3D.prevPointer = getCoords(e);
+      };
+
+      const onPointerMove = (e) => {
+        if (!spk3D.isDragging) return;
+        const curr = getCoords(e);
+        const dx = curr.x - spk3D.prevPointer.x;
+        const dy = curr.y - spk3D.prevPointer.y;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+          spk3D.dragMoved = true;
+        }
+        spk3D.targetRot.y += dx * 0.012;
+        spk3D.targetRot.x = Math.max(-0.45, Math.min(0.75, spk3D.targetRot.x + dy * 0.01));
+        spk3D.prevPointer = curr;
+      };
+
+      const onPointerUp = () => {
+        if (spk3D.isDragging && !spk3D.dragMoved) {
+          const keys = Object.keys(SKATE_TRICKS);
+          const pick = keys[Math.floor(Math.random() * keys.length)];
+          triggerSkateTrick(pick);
+        }
+        spk3D.isDragging = false;
+      };
+
+      canvas.addEventListener('mousedown', onPointerDown);
+      window.addEventListener('mousemove', onPointerMove);
+      window.addEventListener('mouseup', onPointerUp);
+
+      canvas.addEventListener('touchstart', onPointerDown, { passive: true });
+      window.addEventListener('touchmove', onPointerMove, { passive: true });
+      window.addEventListener('touchend', onPointerUp);
+
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        spk3D.zoomDist = Math.max(2.1, Math.min(6.4, spk3D.zoomDist + e.deltaY * 0.0035));
+        spk3D.targetCamPos.z = spk3D.zoomDist;
+      }, { passive: false });
+
+      const handleStageResize = () => {
+        if (!spk3D.renderer || !wrapper) return;
+        const w = wrapper.clientWidth;
+        const h = wrapper.clientHeight;
+        if (w > 0 && h > 0) {
+          spk3D.camera.aspect = w / h;
+          spk3D.camera.updateProjectionMatrix();
+          spk3D.renderer.setSize(w, h);
+        }
+      };
+
+      window.addEventListener('resize', handleStageResize);
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(handleStageResize);
+        ro.observe(wrapper);
+      }
+
+      /* Main 60fps Articulated Skater & Board Physics Loop */
+      const clock = new THREE.Clock();
+      const telemetryEl = document.getElementById('telemetry-3d-coords');
+
+      function animate3D() {
+        requestAnimationFrame(animate3D);
+        const rawDt = Math.min(clock.getDelta(), 0.05);
+        const timeScale = spk3D.slowMo ? 0.35 : 1.0;
+        const dt = rawDt * timeScale;
+        const elapsed = clock.getElapsedTime();
+
+        if (spk3D.cameraPreset === 'turntable' && !spk3D.isDragging) {
+          spk3D.targetRot.y += rawDt * 0.85;
+        }
+
+        spk3D.currentRot.x += (spk3D.targetRot.x - spk3D.currentRot.x) * 0.14;
+        spk3D.currentRot.y += (spk3D.targetRot.y - spk3D.currentRot.y) * 0.14;
+        worldGroup.rotation.x = spk3D.currentRot.x;
+        worldGroup.rotation.y = spk3D.currentRot.y;
+
+        camera.position.lerp(spk3D.targetCamPos, 0.12);
+        spk3D.currentLookAt.lerp(spk3D.targetLookAt, 0.12);
+        camera.lookAt(spk3D.currentLookAt);
+        if (Math.abs(camera.fov - spk3D.targetFov) > 0.05) {
+          camera.fov += (spk3D.targetFov - camera.fov) * 0.12;
+          camera.updateProjectionMatrix();
+        }
+
+        const isGrinding = spk3D.trickType === 'grind' || spk3D.trickType === 'boardslide' || spk3D.trickType === 'noseblunt';
+        const cruiseSpeed = isGrinding ? 4.9 : 3.5;
+        spk3D.trackLines.forEach((tie) => {
+          tie.position.x -= cruiseSpeed * dt;
+          if (tie.position.x < -3.3) tie.position.x += 7.14;
+        });
+
+        const wheelSpinRate = spk3D.trickType ? 18.0 : 11.0;
+        spk3D.wheels.forEach((w) => {
+          w.rotation.z -= wheelSpinRate * dt;
+        });
+
+        // Natural Autonomous Eye Blinking
+        spk3D.blinkTimer -= rawDt;
+        if (spk3D.blinkTimer <= 0) {
+          spk3D.blinkAmount = 1.0;
+          spk3D.blinkTimer = 2.6 + Math.random() * 2.8;
+        }
+        if (spk3D.blinkAmount > 0) {
+          spk3D.blinkAmount = Math.max(0, spk3D.blinkAmount - rawDt * 7.5);
+        }
+        if (spk3D.eyelidLeft && spk3D.eyelidRight) {
+          const baseLid = spk3D.expression === 'happy' ? 0.45 : spk3D.expression === 'surprised' ? -0.62 : spk3D.expression === 'focused' ? -0.15 : -0.35;
+          const blinkOffset = Math.sin(spk3D.blinkAmount * Math.PI) * 0.85;
+          spk3D.eyelidLeft.rotation.x = baseLid + blinkOffset;
+          spk3D.eyelidRight.rotation.x = baseLid + blinkOffset;
+        }
+
+        let jumpY = 0;
+        let slideZ = 0;
+        let boardYaw = 0;
+        let boardPitch = 0;
+        let boardRoll = 0;
+        let skaterYawExtra = 0;
+        let torsoCounterYaw = 0;
+        let torsoLeanZ = 0;
+        let crouchPose = 0.08;
+        let midAirTuck = 0;
+        let armSpread = 0.35;
+        let armAsym = 0;
+
+        if (spk3D.trickType) {
+          const cfg = SKATE_TRICKS[spk3D.trickType] || SKATE_TRICKS.ollie;
+          spk3D.trickProgress += dt / cfg.duration;
+          const t = Math.min(spk3D.trickProgress, 1);
+          const smooth = t * t * (3 - 2 * t);
+
+          if (!cfg.curbMode) {
+            const arc = Math.sin(t * Math.PI);
+            jumpY = spk3D.startJumpY * (1 - t) + arc * cfg.height;
+            midAirTuck = arc * (cfg.independentBoard ? 0.34 : 0.24);
+            crouchPose = arc * 0.28;
+            armSpread = 0.35 + arc * 0.65;
+            armAsym = Math.sin(t * Math.PI * 2) * 0.25;
+            torsoLeanZ = Math.sin(t * Math.PI * 2) * -0.10;
+
+            if (cfg.popPitch > 0) {
+              boardPitch += Math.sin(t * Math.PI * 2) * cfg.popPitch;
+            }
+            if (cfg.pitchTurns !== 0) {
+              boardPitch += smooth * Math.PI * 2 * cfg.pitchTurns;
+            }
+            if (cfg.yawTurns !== 0) {
+              boardYaw += smooth * Math.PI * 2 * cfg.yawTurns;
+            }
+            if (cfg.rollTurns !== 0) {
+              boardRoll += smooth * Math.PI * 2 * cfg.rollTurns;
+            }
+          } else if (cfg.curbMode === '5050') {
+            if (t < 0.2) {
+              const p = t / 0.2;
+              jumpY = 0.42 + Math.sin(p * Math.PI) * 0.45;
+              slideZ = p * 0.68;
+              boardPitch = Math.sin(p * Math.PI * 2) * 0.28;
+              crouchPose = 0.22;
+              armSpread = 0.85;
+            } else if (t < 0.8) {
+              jumpY = 0.42 + Math.sin(elapsed * 44) * 0.012;
+              slideZ = 0.68;
+              crouchPose = 0.18;
+              armSpread = 0.78;
+              armAsym = Math.sin(elapsed * 16) * 0.24;
+              if (Math.random() < 0.55) {
+                spawn3DSparks(2, new THREE.Vector3(0.35, -0.52, 0.68), true);
+              }
+            } else {
+              const p = (t - 0.8) / 0.2;
+              jumpY = 0.42 * (1 - p) + Math.sin(p * Math.PI) * 0.34;
+              slideZ = 0.68 * (1 - p);
+              boardPitch = Math.sin(p * Math.PI) * -0.18;
+              crouchPose = 0.24 * (1 - p);
+            }
+          } else if (cfg.curbMode === 'boardslide') {
+            if (t < 0.22) {
+              const p = t / 0.22;
+              jumpY = 0.44 + Math.sin(p * Math.PI) * 0.52;
+              slideZ = p * 0.66;
+              boardYaw = p * (Math.PI * 0.5);
+              skaterYawExtra = boardYaw;
+              torsoCounterYaw = -boardYaw * 0.55;
+              armSpread = 0.92;
+            } else if (t < 0.78) {
+              jumpY = 0.44 + Math.sin(elapsed * 46) * 0.014;
+              slideZ = 0.66;
+              boardYaw = Math.PI * 0.5;
+              skaterYawExtra = boardYaw;
+              torsoCounterYaw = -boardYaw * 0.55;
+              crouchPose = 0.20;
+              armSpread = 0.88;
+              armAsym = Math.sin(elapsed * 14) * 0.28;
+              if (Math.random() < 0.65) {
+                spawn3DSparks(2, new THREE.Vector3(0, -0.52, 0.66), true);
+              }
+            } else {
+              const p = (t - 0.78) / 0.22;
+              jumpY = 0.44 * (1 - p) + Math.sin(p * Math.PI) * 0.36;
+              slideZ = 0.66 * (1 - p);
+              boardYaw = (1 - p) * (Math.PI * 0.5);
+              skaterYawExtra = boardYaw;
+              torsoCounterYaw = -boardYaw * 0.55;
+            }
+          } else if (cfg.curbMode === 'noseblunt') {
+            if (t < 0.24) {
+              const p = t / 0.24;
+              jumpY = 0.50 + Math.sin(p * Math.PI) * 0.56;
+              slideZ = p * 0.66;
+              boardYaw = p * (Math.PI * 0.5);
+              boardPitch = p * -0.40;
+              skaterYawExtra = boardYaw;
+              torsoCounterYaw = -boardYaw * 0.50;
+              torsoLeanZ = p * 0.22;
+              armSpread = 0.95;
+            } else if (t < 0.78) {
+              jumpY = 0.50 + Math.sin(elapsed * 48) * 0.016;
+              slideZ = 0.66;
+              boardYaw = Math.PI * 0.5;
+              boardPitch = -0.40;
+              skaterYawExtra = boardYaw;
+              torsoCounterYaw = -boardYaw * 0.50;
+              torsoLeanZ = 0.22;
+              crouchPose = 0.22;
+              armSpread = 0.92;
+              if (Math.random() < 0.75) {
+                spawn3DSparks(3, new THREE.Vector3(-0.18, -0.50, 0.68), true);
+              }
+            } else {
+              const p = (t - 0.78) / 0.22;
+              jumpY = 0.50 * (1 - p) + Math.sin(p * Math.PI) * 0.38;
+              slideZ = 0.66 * (1 - p);
+              boardYaw = (1 - p) * (Math.PI * 0.5);
+              boardPitch = (1 - p) * -0.40;
+              skaterYawExtra = boardYaw;
+              torsoCounterYaw = -boardYaw * 0.50;
+              torsoLeanZ = (1 - p) * 0.22;
+            }
+          } else if (cfg.curbMode === 'manual') {
+            const env = Math.sin(t * Math.PI);
+            jumpY = 0.12 * env;
+            boardPitch = 0.36 * env + Math.sin(elapsed * 20) * 0.045 * env;
+            torsoLeanZ = 0.16 * env;
+            armSpread = 0.4 + 0.55 * env;
+            armAsym = Math.sin(elapsed * 18) * 0.34 * env;
+            if (Math.random() < 0.35) {
+              spawn3DSparks(1, new THREE.Vector3(-0.85, -0.92, 0), false);
+            }
+          }
+
+          if (t >= 1) {
+            spk3D.trickType = null;
+            spk3D.trickProgress = 0;
+            spk3D.startJumpY = 0;
+            spk3D.landingCrouch = 0.32;
+            spk3D.landingVel = 0;
+            highlightActiveTrickButton(null);
+            spawn3DSparks(8, new THREE.Vector3(0, -0.88, 0), false);
+
+            if (spk3D.lineQueue.length > 0) {
+              const nextTrick = spk3D.lineQueue.shift();
+              setTimeout(() => triggerSkateTrick(nextTrick, true), 110);
+            } else {
+              const badge = document.getElementById('trick-status-badge');
+              const stanceLabel = spk3D.isGoofy ? 'GOOFY' : 'REGULAR';
+              if (badge) badge.innerHTML = `<span class="spk-sparkle">✦</span> ROLLING · ${stanceLabel}`;
+            }
+          }
+        } else {
+          // Living Cruise Carving Sway & Breathing
+          jumpY = Math.abs(Math.sin(elapsed * 15)) * 0.010;
+          boardPitch = Math.sin(elapsed * 7) * 0.014;
+          boardRoll = Math.sin(elapsed * 2.1) * 0.055;
+          torsoLeanZ = Math.sin(elapsed * 2.1) * 0.065;
+          crouchPose = 0.08 + Math.sin(elapsed * 3.6) * 0.028;
+          armSpread = 0.34 + Math.sin(elapsed * 3.6) * 0.06;
+          armAsym = Math.cos(elapsed * 2.1) * 0.09;
+        }
+
+        spk3D.currentJumpY = jumpY;
+
+        const springF = (0 - spk3D.landingCrouch) * 120;
+        spk3D.landingVel = (spk3D.landingVel + springF * rawDt) * 0.78;
+        spk3D.landingCrouch += spk3D.landingVel * rawDt;
+
+        const totalCrouch = Math.max(0, crouchPose + spk3D.landingCrouch);
+
+        positionGroup.position.y = jumpY;
+        positionGroup.position.z = slideZ;
+
+        boardYawGroup.rotation.y = boardYaw;
+        boardPitchGroup.rotation.z = boardPitch;
+        boardRollGroup.rotation.x = boardRoll;
+
+        const baseStanceYaw = spk3D.isGoofy ? -0.24 : 0.24;
+        skaterRoot.rotation.y = baseStanceYaw + skaterYawExtra;
+
+        pelvisGroup.position.y = 0.78 - totalCrouch * 0.24 + midAirTuck * 0.36;
+        torsoGroup.rotation.y = torsoCounterYaw;
+        torsoGroup.rotation.z = torsoLeanZ;
+        torsoGroup.rotation.x = totalCrouch * 0.22;
+
+        headGroup.rotation.y = spk3D.isGoofy ? 0.52 : 0.28;
+        headGroup.rotation.z = -torsoLeanZ * 0.6 + Math.sin(elapsed * 8) * 0.02;
+        glassesGroup.position.y = 0.262 + Math.abs(Math.sin(elapsed * 10)) * 0.008;
+
+        const kneeBend = 0.22 + totalCrouch * 1.15;
+        spk3D.leftHip.rotation.set(-kneeBend * 0.45, 0.22, 0.36);
+        spk3D.rightHip.rotation.set(-kneeBend * 0.45, -0.10, -0.36);
+        spk3D.leftKnee.rotation.x = kneeBend * 0.9;
+        spk3D.rightKnee.rotation.x = kneeBend * 0.9;
+        if (spk3D.leftAnkle && spk3D.rightAnkle) {
+          spk3D.leftAnkle.rotation.y = 0.32;
+          spk3D.rightAnkle.rotation.y = -0.14;
+        }
+
+        spk3D.leftShoulder.rotation.set(0.15, 0, armSpread + armAsym);
+        spk3D.rightShoulder.rotation.set(-0.15, 0, -armSpread + armAsym);
+        spk3D.leftElbow.rotation.z = 0.28 + armSpread * 0.25;
+        spk3D.rightElbow.rotation.z = -0.28 - armSpread * 0.25;
+
+        if (spk3D.shadowDisc) {
+          const hAboveGround = Math.max(0, jumpY - (slideZ > 0.3 ? 0.42 : 0));
+          const shadowScale = Math.max(0.45, 1 - hAboveGround * 0.32);
+          spk3D.shadowDisc.position.z = slideZ;
+          spk3D.shadowDisc.position.y = slideZ > 0.3 ? groundY + 0.425 : groundY + 0.004;
+          spk3D.shadowDisc.scale.set(shadowScale, shadowScale, 1);
+          spk3D.shadowDisc.material.opacity = Math.max(0.04, 0.14 * shadowScale);
+        }
+
+        for (let i = spk3D.sparks.length - 1; i >= 0; i--) {
+          const sp = spk3D.sparks[i];
+          sp.life -= dt * 2.3;
+          sp.vel.y -= 9.2 * dt;
+          sp.mesh.position.addScaledVector(sp.vel, dt);
+          sp.mesh.scale.setScalar(Math.max(0.01, sp.life));
+          if (sp.life <= 0) {
+            worldGroup.remove(sp.mesh);
+            sp.mesh.material.dispose();
+            spk3D.sparks.splice(i, 1);
+          }
+        }
+
+        if (telemetryEl) {
+          const deg = Math.round(((spk3D.currentRot.y * 180) / Math.PI) % 360);
+          telemetryEl.textContent = `${String((deg + 360) % 360).padStart(3, '0')}° · Y ${jumpY.toFixed(2)}`;
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      animate3D();
+    }
+
+    function set3DCameraPreset(preset) {
+      spk3D.cameraPreset = preset;
+      document.querySelectorAll('#cam-preset-pills [data-cam]').forEach((btn) => {
+        btn.className = btn.getAttribute('data-cam') === preset
+          ? 'px-2.5 py-1 rounded-full spk-pill-solid font-bold cursor-pointer'
+          : 'px-2.5 py-1 rounded-full spk-pill-outline font-bold cursor-pointer';
+      });
+
+      if (preset === 'closeup') {
+        spk3D.targetCamPos.set(0.18, 0.92, 2.35);
+        spk3D.targetLookAt.set(0.06, 0.82, 0);
+        spk3D.targetRot = { x: 0.06, y: -0.45 };
+        spk3D.targetFov = 32;
+      } else if (preset === 'fisheye') {
+        spk3D.targetCamPos.set(0.65, -0.32, 3.35);
+        spk3D.targetLookAt.set(0, 0.22, 0);
+        spk3D.targetRot = { x: -0.06, y: -0.48 };
+        spk3D.targetFov = 54;
+      } else if (preset === 'turntable') {
+        spk3D.targetCamPos.set(0, 0.72, 4.55);
+        spk3D.targetLookAt.set(0, 0.28, 0);
+        spk3D.targetFov = 35;
+      } else {
+        spk3D.targetCamPos.set(0, 0.55, 3.55);
+        spk3D.targetLookAt.set(0, 0.12, 0);
+        spk3D.targetRot = { x: -0.02, y: -0.85 };
+        spk3D.targetFov = 35;
+      }
+    }
+
+    function setCharacterExpression(expr) {
+      spk3D.expression = expr;
+      document.querySelectorAll('#expr-pills [data-expr]').forEach((btn) => {
+        btn.className = btn.getAttribute('data-expr') === expr
+          ? 'px-2 py-1 rounded-full spk-pill-solid font-bold cursor-pointer'
+          : 'px-2 py-1 rounded-full spk-pill-outline font-bold cursor-pointer';
+      });
+
+      if (spk3D.eyebrowLeft && spk3D.eyebrowRight) {
+        if (expr === 'focused') {
+          spk3D.eyebrowLeft.position.y = 0.094;
+          spk3D.eyebrowRight.position.y = 0.094;
+          spk3D.eyebrowLeft.rotation.z = -0.22;
+          spk3D.eyebrowRight.rotation.z = 0.22;
+        } else if (expr === 'surprised') {
+          spk3D.eyebrowLeft.position.y = 0.116;
+          spk3D.eyebrowRight.position.y = 0.116;
+          spk3D.eyebrowLeft.rotation.z = 0.14;
+          spk3D.eyebrowRight.rotation.z = -0.14;
+        } else if (expr === 'happy') {
+          spk3D.eyebrowLeft.position.y = 0.108;
+          spk3D.eyebrowRight.position.y = 0.108;
+          spk3D.eyebrowLeft.rotation.z = 0.08;
+          spk3D.eyebrowRight.rotation.z = -0.08;
+        } else {
+          spk3D.eyebrowLeft.position.y = 0.102;
+          spk3D.eyebrowRight.position.y = 0.102;
+          spk3D.eyebrowLeft.rotation.z = -0.06;
+          spk3D.eyebrowRight.rotation.z = 0.06;
+        }
+      }
+      if (spk3D.eyelidLeft && spk3D.eyelidRight) {
+        const lidPitch = expr === 'happy' ? 0.45 : expr === 'surprised' ? -0.62 : expr === 'focused' ? -0.15 : -0.35;
+        spk3D.eyelidLeft.rotation.x = lidPitch;
+        spk3D.eyelidRight.rotation.x = lidPitch;
+      }
+
+      if (spk3D.faceCanvas && spk3D.faceTexture) {
+        paintCharacterFace(spk3D.faceCanvas, expr);
+        spk3D.faceTexture.needsUpdate = true;
+      }
+    }
+
+    function cycleBlenderShading() {
+      const order = ['render', 'clay', 'wire'];
+      const next = order[(order.indexOf(spk3D.shadingMode) + 1) % order.length];
+      spk3D.shadingMode = next;
+
+      spk3D.allMeshes.forEach((m) => {
+        const orig = spk3D.originalMaterials.get(m);
+        if (!orig) return;
+        if (next === 'clay') {
+          m.material = spk3D.clayMaterial;
+          m.material.wireframe = false;
+        } else if (next === 'wire') {
+          m.material = orig;
+          m.material.wireframe = true;
+        } else {
+          m.material = orig;
+          m.material.wireframe = false;
+        }
+      });
+
+      const btn = document.getElementById('btn-shading-mode');
+      if (btn) {
+        btn.textContent = next.toUpperCase();
+      }
+      showToast(`Blender Viewport Shading: ${next.toUpperCase()}`);
+    }
+
+    /* ========================================================================
+       GOOGLE FLOW × BLENDER CYCLES AI RENDER GENERATOR (gemini-3.1-flash-image)
+       ======================================================================== */
+    async function generateFlowCyclesRender() {
+      const overlay = document.getElementById('flow-render-overlay');
+      const loadingEl = document.getElementById('flow-loading-state');
+      const resultEl = document.getElementById('flow-result-state');
+      const imgEl = document.getElementById('flow-render-img');
+      const previewEl = document.getElementById('flow-prompt-preview');
+      if (!overlay || !loadingEl || !resultEl || !imgEl) return;
+
+      const trickMeta = SKATE_TRICKS[spk3D.lastActiveTrick] || SKATE_TRICKS.kickflip;
+      const prompt = `High-end Pixar and Blender Cycles 3D character render still frame, Google Flow cinematic skate video aesthetic: a stylish young Indonesian man with tousled wavy dark brown hair, black wayfarer sunglasses resting on his forehead, big expressive brown eyes, delicate light mustache and chin stubble, wearing a warm terracotta-rust plaid short-sleeve collared button-up shirt, olive-khaki chino pants, a thin silver chain bracelet on his left wrist, and black canvas sneakers with white rubber toe caps and white star emblems on the sides. He is mid-air dynamically executing a ${trickMeta.label} on a 7-ply maple skateboard with black grip tape, silver trucks, and white urethane wheels over a concrete skatepark curb. Low-angle 35mm fisheye action shot, warm late-afternoon golden sunlight with soft rim light, shallow depth of field, ultra-detailed fabric weave and skin subsurface scattering, clean composition with no text or watermarks.`;
+
+      overlay.classList.remove('hidden');
+      loadingEl.classList.remove('hidden');
+      loadingEl.classList.add('flex');
+      resultEl.classList.add('hidden');
+      if (previewEl) {
+        previewEl.textContent = `Rendering ${trickMeta.label} in Blender Cycles × Google Flow...`;
+      }
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{
+          role: 'user',
+          parts: [{ text: prompt }]
+        }],
+        generationConfig: {
+          responseModalities: ['IMAGE'],
+          imageConfig: { aspectRatio: "4:3" }
+        }
+      };
+
+      const delays = [1000, 2000, 4000];
+      // Local hero still generated from the operator's own character reference
+      // sheet (spk-hero.webp, sitting next to this file). The Gemini Flow call
+      // below shipped with an empty API key and always failed, so it is
+      // disabled (loop bound 0) and the local still is used instead.
+      let imageUrl = 'spk-hero.webp';
+
+      for (let attempt = 0; attempt < 0; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const result = await response.json();
+          const part = result?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
+          if (part && part.inlineData && part.inlineData.data) {
+            imageUrl = `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`;
+            break;
+          }
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise((res) => setTimeout(res, delays[attempt]));
+          }
+        }
+      }
+
+      loadingEl.classList.add('hidden');
+      loadingEl.classList.remove('flex');
+
+      if (imageUrl) {
+        imgEl.src = imageUrl;
+        resultEl.classList.remove('hidden');
+        showToast(`Blender Cycles × Flow Render Ready: ${trickMeta.label}`);
+      } else {
+        overlay.classList.add('hidden');
+        showToast('Render service busy — switched back to live 3D rig.');
+      }
+    }
+
+    function closeFlowRenderOverlay() {
+      const overlay = document.getElementById('flow-render-overlay');
+      if (overlay) overlay.classList.add('hidden');
+    }
+
+    function triggerSkateTrick(trickKey, fromQueue = false) {
+      closeFlowRenderOverlay();
+      const cfg = SKATE_TRICKS[trickKey] ? trickKey : 'ollie';
+      const meta = SKATE_TRICKS[cfg];
+      spk3D.lastActiveTrick = cfg;
+      if (!fromQueue) {
+        spk3D.lineQueue = [];
+      }
+      spk3D.startJumpY = spk3D.trickType ? spk3D.currentJumpY : 0;
+      spk3D.trickType = cfg;
+      spk3D.trickProgress = 0;
+      spk3D.landingCrouch = 0.26;
+      highlightActiveTrickButton(cfg);
+      incrementTrickCounter(meta.label);
+      spawn3DSparks(meta.sparks, new THREE.Vector3(0, -0.65, 0), meta.isRedSpark);
+    }
+
+    function triggerRandomLine() {
+      const keys = Object.keys(SKATE_TRICKS);
+      const shuffled = [...keys].sort(() => Math.random() - 0.5);
+      const line = shuffled.slice(0, 3);
+      spk3D.lineQueue = line.slice(1);
+      triggerSkateTrick(line[0], true);
+      showToast(`3-TRICK LINE: ${line.map((k) => SKATE_TRICKS[k].label).join(' → ')}`);
+    }
+
+    function toggleSkateStance() {
+      spk3D.isGoofy = !spk3D.isGoofy;
+      const btn = document.getElementById('btn-stance-toggle');
+      const stanceLabel = spk3D.isGoofy ? 'GOOFY' : 'REGULAR';
+      if (btn) {
+        btn.textContent = `${stanceLabel} [G]`;
+      }
+      if (!spk3D.trickType) {
+        const badge = document.getElementById('trick-status-badge');
+        if (badge) badge.innerHTML = `<span class="spk-sparkle">✦</span> ROLLING · ${stanceLabel}`;
+      }
+      showToast(`Skate Stance: ${stanceLabel}`);
+    }
+
+    function toggleSlowMo() {
+      spk3D.slowMo = !spk3D.slowMo;
+      const btn = document.getElementById('btn-slowmo');
+      if (btn) {
+        btn.textContent = `SLOW-MO [S]: ${spk3D.slowMo ? 'ON (0.36x)' : 'OFF'}`;
+        btn.style.backgroundColor = spk3D.slowMo ? 'var(--invert-bg)' : 'var(--bg-paper)';
+        btn.style.color = spk3D.slowMo ? 'var(--invert-fg)' : 'var(--fg-ink)';
+      }
+      showToast(spk3D.slowMo ? 'Slow-Motion Bullet Time: ON (0.36x)' : 'Normal Cruise Speed: 1.0x');
+    }
+
+    function toggle3DWireframe() {
+      cycleBlenderShading();
+    }
+
+    function reset3DCamera() {
+      set3DCameraPreset('hero');
+      showToast('Blender 3D Camera reset');
+    }
+
+    /* ========================================================================
+       THEME, LANGUAGE & LIVE JAKARTA CLOCK
+       ======================================================================== */
+    function setBrandTheme(theme) {
+      currentTheme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      ['paper', 'dark', 'mono'].forEach((t) => {
+        const btn = document.getElementById(`btn-theme-${t}`);
+        if (!btn) return;
+        if (t === theme) {
+          btn.style.backgroundColor = 'var(--invert-bg)';
+          btn.style.color = 'var(--invert-fg)';
+        } else {
+          btn.style.backgroundColor = 'transparent';
+          btn.style.color = 'var(--fg-ink)';
+        }
+      });
+      sync3DMaterialsWithTheme();
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === 'id' ? 'en' : 'id';
+      document.documentElement.setAttribute('data-lang', currentLang);
+
+      const i18nMap = {
+        hero_sub: {
+          id: 'Dari pinggir kasur yang sama: onchain, web3, skate, AI, dan tidur sebagai bagian dari stack.',
+          en: 'From the same edge of the bed: onchain, web3, skate, AI, and sleep as part of the stack.'
+        },
+        pillar_prompt: {
+          id: 'PILIH LAPISAN STACK (5 FOCUS AREAS · ONE STACK):',
+          en: 'SELECT STACK LAYER (5 FOCUS AREAS · ONE STACK):'
+        },
+        cta_doors: {
+          id: 'Lihat 11 pintu masuk ↓',
+          en: 'See the 11 doors ↓'
+        },
+        cta_works: {
+          id: '5 karya terpilih',
+          en: '5 selected works'
+        },
+        focus_heading: {
+          id: 'LIMA FOKUS. SATU KASUR.',
+          en: 'FIVE FOCUS AREAS. ONE BED.'
+        },
+        focus_caption: {
+          id: 'Klik tiap lapisan untuk membaca arsitektur kerja harian dari pinggir kasur.',
+          en: 'Click each layer to inspect the daily operating architecture from the edge of the bed.'
+        },
+        doors_heading: {
+          id: '11 PINTU MASUK',
+          en: '11 DOORS · EVERY DOOR IN'
+        },
+        spkai_desc: {
+          id: 'Credit dashboard untuk SPK AI: harga live per 1M token, daftar model, dan cek balance/pemakaian menggunakan API key sendiri.',
+          en: 'Credit dashboard for SPK AI: live price per 1M token, model list, and balance/usage check with your own API key.'
+        },
+        works_heading: {
+          id: 'KARYA TERPILIH',
+          en: 'SELECTED WORKS'
+        }
+      };
+
+      Object.keys(i18nMap).forEach((key) => {
+        document.querySelectorAll(`[data-i18n="${key}"]`).forEach((el) => {
+          el.textContent = i18nMap[key][currentLang];
+        });
+      });
+
+      const doorSearch = document.getElementById('door-search');
+      const workSearch = document.getElementById('work-search');
+      if (doorSearch) doorSearch.placeholder = currentLang === 'id' ? 'Cari pintu / toko...' : 'Search doors / shops...';
+      if (workSearch) workSearch.placeholder = currentLang === 'id' ? 'Filter karya / repo...' : 'Filter works / repos...';
+
+      selectHeroPillar(activeFocusKey);
+      renderFocusAccordion();
+      renderDoors();
+      renderWorks();
+      showToast(currentLang === 'id' ? 'Bahasa: Indonesia' : 'Language: English');
+    }
+
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById('mobile-drawer');
+      if (drawer) drawer.classList.toggle('hidden');
+    }
+
+    function updateWibClock() {
+      const now = new Date();
+      try {
+        const timeStr = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Jakarta',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        }).format(now);
+
+        const dateStr = new Intl.DateTimeFormat(currentLang === 'id' ? 'id-ID' : 'en-US', {
+          timeZone: 'Asia/Jakarta',
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        }).format(now);
+
+        const hourNum = parseInt(timeStr.split(':')[0], 10);
+        const statusEl = document.getElementById('status-text');
+        const clockEl = document.getElementById('wib-clock');
+        const dateEl = document.getElementById('wib-date');
+
+        if (clockEl) clockEl.textContent = timeStr;
+        if (dateEl) dateEl.textContent = `· ${dateStr}`;
+
+        if (statusEl) {
+          if (hourNum >= 23 || hourNum < 5) {
+            statusEl.textContent = currentLang === 'id' ? 'active shift (23:00–05:00 WIB)' : 'active shift (23:00–05:00 WIB)';
+          } else if (hourNum === 18) {
+            statusEl.textContent = currentLang === 'id' ? '6pm curb skate session' : '6pm curb skate session';
+          } else {
+            statusEl.textContent = 'online, but thin';
+          }
+        }
+      } catch (e) {
+        const clockEl = document.getElementById('wib-clock');
+        if (clockEl) clockEl.textContent = now.toTimeString().slice(0, 8);
+      }
+    }
+
+    /* ========================================================================
+       SECTION RENDERERS: PILLARS, FOCUS ACCORDION, 11 DOORS, 5 WORKS
+       ======================================================================== */
+    function selectHeroPillar(key) {
+      activeFocusKey = key;
+      const item = STUDIO_DATA.pillars[key];
+      if (!item) return;
+
+      document.querySelectorAll('#hero-pillar-pills button').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-pillar') === key;
+        btn.className = isSelected
+          ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold spk-pill-solid cursor-pointer transition-colors'
+          : 'px-3.5 py-1.5 rounded-full text-xs font-semibold spk-pill-outline cursor-pointer transition-colors';
+      });
+
+      const readout = document.getElementById('hero-pillar-readout');
+      if (readout) {
+        readout.innerHTML = `<span class="font-bold uppercase">${item.num} / ${item.title} —</span> <span>${item[currentLang]}</span>`;
+      }
+    }
+
+    function renderFocusAccordion() {
+      const container = document.getElementById('focus-accordion');
+      if (!container) return;
+
+      const keys = ['onchain', 'web3', 'skate', 'ai', 'sleep'];
+      container.innerHTML = keys.map((key) => {
+        const item = STUDIO_DATA.pillars[key];
+        const isOpen = activeFocusKey === key;
+        return `
+          <div class="py-5 sm:py-6">
+            <button type="button" onclick="toggleFocusItem('${key}')" class="w-full flex items-center justify-between gap-4 text-left cursor-pointer group">
+              <div class="flex items-baseline gap-4 sm:gap-8">
+                <span class="font-mono text-xs sm:text-sm spk-muted">${item.num}</span>
+                <span class="spk-wordmark text-2xl sm:text-4xl group-hover:translate-x-1 transition-transform">${item.title}</span>
+              </div>
+              <span class="font-mono text-lg sm:text-xl font-bold px-3 py-0.5 rounded-full border spk-border">
+                ${isOpen ? '−' : '+'}
+              </span>
+            </button>
+            <div class="${isOpen ? 'block' : 'hidden'} pt-4 pl-8 sm:pl-14 pr-4 max-w-3xl text-sm sm:text-base leading-relaxed spk-muted">
+              ${item[currentLang]}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleFocusItem(key) {
+      activeFocusKey = activeFocusKey === key ? '' : key;
+      if (activeFocusKey) selectHeroPillar(activeFocusKey);
+      renderFocusAccordion();
+    }
+
+    function setDoorFilter(cat) {
+      currentDoorFilter = cat;
+      document.querySelectorAll('#door-filter-pills button').forEach((btn) => {
+        const active = btn.getAttribute('data-filter') === cat;
+        btn.className = active
+          ? 'px-3 py-1.5 rounded-full spk-pill-solid cursor-pointer'
+          : 'px-3 py-1.5 rounded-full spk-pill-outline cursor-pointer';
+      });
+      renderDoors();
+    }
+
+    function renderDoors() {
+      const list = document.getElementById('doors-list');
+      const empty = document.getElementById('doors-empty');
+      const q = (document.getElementById('door-search')?.value || '').trim().toLowerCase();
+      if (!list) return;
+
+      const filtered = STUDIO_DATA.doors.filter((door) => {
+        const matchesCat = currentDoorFilter === 'all' || door.cat === currentDoorFilter;
+        const matchesQuery = !q ||
+          door.name.toLowerCase().includes(q) ||
+          door.desc_id.toLowerCase().includes(q) ||
+          door.desc_en.toLowerCase().includes(q) ||
+          door.handle.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = '';
+        empty?.classList.remove('hidden');
+        return;
+      }
+
+      empty?.classList.add('hidden');
+      list.innerHTML = filtered.map((door, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
+        const desc = currentLang === 'id' ? door.desc_id : door.desc_en;
+        const action = currentLang === 'id' ? door.action_id : door.action_en;
+
+        const copyBtn = door.copyable
+          ? `<button type="button" onclick="event.stopPropagation(); copyText('${door.copyable}', 'Email copied: ${door.copyable}')" class="door-badge px-2.5 py-1 rounded-full border spk-border text-[11px] font-semibold cursor-pointer">COPY</button>`
+          : '';
+
+        const actionEl = door.active
+          ? `<a href="${door.url}" target="_blank" rel="noopener noreferrer" class="door-badge px-3.5 py-1.5 rounded-full border-[1.5px] spk-border text-xs font-bold whitespace-nowrap">${action}</a>`
+          : `<span class="door-badge px-3.5 py-1.5 rounded-full border spk-hairline text-xs font-semibold opacity-60 whitespace-nowrap">${action}</span>`;
+
+        return `
+          <div class="door-row py-4 sm:py-5 px-3 sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start sm:items-center gap-3 sm:gap-5">
+              <span class="door-muted font-mono text-xs pt-1 sm:pt-0">${num}</span>
+              <div>
+                <div class="font-bold text-sm sm:text-base">${door.watermark ? `<span class="door-name-wm">${door.name}<span class="door-watermark" aria-hidden="true">${door.watermark}</span></span>` : door.name}</div>
+                <div class="door-muted text-xs sm:text-sm spk-muted mt-0.5">${desc}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5 pl-7 sm:pl-0 shrink-0">
+              <span class="door-muted text-[11px] font-semibold uppercase tracking-wide ${door.blurred ? 'door-blurred' : ''}">${door.handle}</span>
+              ${copyBtn}
+              ${actionEl}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderWorks() {
+      const grid = document.getElementById('works-grid');
+      const empty = document.getElementById('works-empty');
+      const q = (document.getElementById('work-search')?.value || '').trim().toLowerCase();
+      if (!grid) return;
+
+      const filtered = STUDIO_DATA.works.filter((w) => {
+        return !q ||
+          w.title.toLowerCase().includes(q) ||
+          w.tag.toLowerCase().includes(q) ||
+          w.desc_id.toLowerCase().includes(q) ||
+          w.desc_en.toLowerCase().includes(q);
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty?.classList.remove('hidden');
+        return;
+      }
+
+      empty?.classList.add('hidden');
+      grid.innerHTML = filtered.map((w) => {
+        const desc = currentLang === 'id' ? w.desc_id : w.desc_en;
+        return `
+          <article class="tilt-card rounded-[28px] border-[1.5px] spk-border p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 text-xs font-semibold">
+                <span class="spk-muted">${w.num} / SHIPPED</span>
+                <span class="px-3 py-1 rounded-full border spk-border text-[11px]">${w.tag}</span>
+              </div>
+              <h3 class="spk-wordmark text-2xl sm:text-3xl">${w.title}</h3>
+              <p class="text-xs sm:text-sm leading-relaxed spk-muted">${desc}</p>
+            </div>
+            <div class="pt-4 border-t spk-hairline flex items-center justify-between text-xs font-bold">
+              <span>STATUS: RUNNING</span>
+              <a href="${w.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full spk-pill-outline">
+                Repo ↗
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      attachTiltListeners();
+    }
+
+    function attachTiltListeners() {
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+        });
+      });
+    }
+
+    /* ========================================================================
+       INTERACTIVE TERMINAL CLI & CLIPBOARD HELPERS
+       ======================================================================== */
+    const TERMINAL_CMDS = {
+      help: 'Commands: cat studio.txt | whoami | stack | tricks | line | stance | slowmo | wireframe | neofetch | ping | clear',
+      tricks: '12 Skate Tricks: ollie | kickflip | heelflip | doubleflip | shuvit | treflip | hardflip | impossible | grind | boardslide | noseblunt | manual | line',
+      'cat studio.txt': 'Code. Profile repo. My work, on display in the profile repo. Banner Studio Pinggir Kasur — The Internet Is My Playground (github.com/urelkdubdqwr/urelkdubdqwr).',
+      whoami: 'ONARGUDEL ✓ — Studio operator, Agent builder, Onchain researcher, Evening skater, 7 hours of sleep, no DMs.',
+      stack: 'onchain | web3 | skate | AI | sleep — From the same edge of the bed.',
+      ping: 'PONG from Asia/Jakarta (WIB) — latency 11ms · 0 cookies · 0 trackers.',
+      neofetch: 'OS: PinggirKasurOS | Rig: Blender 3D Skater + 7-Ply Deck | Focus: [Onchain, Web3, Skate, AI, Sleep] | Uptime: Since 2018.'
+    };
+
+    function runTerminalCmd(raw) {
+      const output = document.getElementById('terminal-output');
+      const cmd = raw.trim().toLowerCase();
+      if (!cmd) return;
+      if (cmd === 'clear') {
+        output.innerHTML = '';
+        return;
+      }
+
+      let reply = TERMINAL_CMDS[cmd];
+      const normalized = cmd === 'flip' ? 'kickflip' : cmd === 'tre' || cmd === '360' ? 'treflip' : cmd;
+
+      if (SKATE_TRICKS[normalized]) {
+        triggerSkateTrick(normalized);
+        reply = `Executed 3D Skate Trick: ${SKATE_TRICKS[normalized].label} (Combo x${spk3D.comboStreak}).`;
+      } else if (cmd === 'line' || cmd === 'combo') {
+        triggerRandomLine();
+        reply = 'Launched 3-trick randomized skate combo line on 3D rig.';
+      } else if (cmd === 'stance') {
+        toggleSkateStance();
+        reply = `Switched skate stance to ${spk3D.isGoofy ? 'GOOFY' : 'REGULAR'}.`;
+      } else if (cmd === 'slowmo' || cmd === 'slow') {
+        toggleSlowMo();
+        reply = `Slow-Motion Bullet Time: ${spk3D.slowMo ? 'ENABLED (0.36x)' : 'OFF (1.0x)'}.`;
+      } else if (cmd === 'wireframe' || cmd === 'wire' || cmd === 'shade') {
+        toggle3DWireframe();
+        reply = `Blender Viewport Shading: ${spk3D.shadingMode.toUpperCase()}.`;
+      } else if (!reply) {
+        reply = `command not found: ${cmd}. Type 'tricks' or 'help'.`;
+      }
+
+      const entry = document.createElement('div');
+      entry.className = 'space-y-1 border-t spk-hairline pt-2';
+      entry.innerHTML = `
+        <div class="font-bold">studio:~$ ${escapeHtml(raw)}</div>
+        <div class="spk-muted">${escapeHtml(reply)}</div>
+      `;
+      output.appendChild(entry);
+      output.scrollTop = output.scrollHeight;
+    }
+
+    function handleTerminalSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('terminal-input');
+      if (!input) return;
+      runTerminalCmd(input.value);
+      input.value = '';
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[m]));
+    }
+
+    function copyText(text, msg) {
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {}
+        document.body.removeChild(ta);
+        showToast(msg);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('spk-toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.style.opacity = '1';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.style.opacity = '0';
+      }, 2200);
+    }
+
+    /* ========================================================================
+       INITIALIZE ON LOAD + KEYBOARD SHORTCUTS
+       ======================================================================== */
+    function bootApp() {
+      setBrandTheme('paper');
+      selectHeroPillar('onchain');
+      renderFocusAccordion();
+      renderDoors();
+      renderWorks();
+      updateWibClock();
+      setInterval(updateWibClock, 1000);
+      init3DStudioRig();
+
+      window.addEventListener('keydown', (e) => {
+        const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        const keyMap = {
+          '1': 'ollie',
+          '2': 'kickflip',
+          '3': 'heelflip',
+          '4': 'doubleflip',
+          '5': 'shuvit',
+          '6': 'treflip',
+          '7': 'hardflip',
+          '8': 'impossible',
+          '9': 'grind',
+          '0': 'boardslide',
+          '-': 'noseblunt',
+          '=': 'manual'
+        };
+        if (e.code === 'Space') {
+          e.preventDefault();
+          triggerSkateTrick('ollie');
+        } else if (keyMap[e.key]) {
+          triggerSkateTrick(keyMap[e.key]);
+        } else if (e.key === 'r' || e.key === 'R') {
+          triggerRandomLine();
+        } else if (e.key === 'g' || e.key === 'G') {
+          toggleSkateStance();
+        } else if (e.key === 's' || e.key === 'S') {
+          toggleSlowMo();
+        } else if (e.key === 'w' || e.key === 'W') {
+          toggle3DWireframe();
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
+  </script>
+</body>
+</html>
