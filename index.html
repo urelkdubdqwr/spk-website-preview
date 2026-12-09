@@ -2598,12 +2598,16 @@
       // SPK: swap the primitive skater for the real Tripo MCP character model once it downloads.
       // The primitive rig stays fully functional until the GLB arrives, and remains the fallback on error.
       if (THREE.GLTFLoader) {
-        new THREE.GLTFLoader().load('spk-skater.glb', (gltf) => {
+        new THREE.GLTFLoader().load('spk-skater-rigged.glb', (gltf) => {
           const tripoModel = gltf.scene;
           tripoModel.rotation.y = -Math.PI / 2; // VERIFIED by direct render: -PI/2 = front (face) to camera, +PI/2 = back
           tripoModel.scale.set(1.8, 1.8, 1.8); // match the primitive skater's height
-          tripoModel.position.y = 0.9; // GLB origin is at its centre; feet belong at the skaterRoot origin
+          tripoModel.position.y = 0.9; // rig root sits at feet level; feet belong at the skaterRoot origin
           tripoModel.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
+          // SPK rig: Blender-segmented body parts, posed per trick in the animate loop.
+          const rigNodes = {};
+          tripoModel.traverse((n) => { if (n.name) rigNodes[n.name] = n; });
+          spk3D.rigNodes = rigNodes;
           skaterRoot.add(tripoModel);
           pelvisGroup.visible = false; // the whole primitive body hangs off pelvisGroup
           spk3D.tripoModel = tripoModel;
@@ -2988,6 +2992,30 @@
         spk3D.rightShoulder.rotation.set(-0.15, 0, -armSpread + armAsym);
         spk3D.leftElbow.rotation.z = 0.28 + armSpread * 0.25;
         spk3D.rightElbow.rotation.z = -0.28 - armSpread * 0.25;
+
+        // SPK rig: drive the Blender-segmented GLB with the same pose drivers.
+        // Axis signs verified by direct three.js bend tests (rigtest3/4/5):
+        // thigh forward = -z, knee bend = +z, torso lean forward = +z, arm spread L = +x / R = -x.
+        if (spk3D.tripoModel && spk3D.rigNodes) {
+          const R = spk3D.rigNodes;
+          const thighBend = kneeBend * 1.05 + midAirTuck * 0.55;
+          const shinBend = kneeBend * 1.55 + midAirTuck * 0.80;
+          if (R.Leg_L_Thigh) R.Leg_L_Thigh.rotation.z = -thighBend;
+          if (R.Leg_R_Thigh) R.Leg_R_Thigh.rotation.z = -thighBend;
+          if (R.Leg_L_Shin) R.Leg_L_Shin.rotation.z = shinBend;
+          if (R.Leg_R_Shin) R.Leg_R_Shin.rotation.z = shinBend;
+          if (R.Torso) {
+            R.Torso.rotation.z = torsoLeanZ * 1.3 + totalCrouch * 0.22;
+            R.Torso.rotation.y = torsoCounterYaw;
+          }
+          if (R.Head) R.Head.rotation.z = -torsoLeanZ * 0.6 - totalCrouch * 0.10;
+          if (R.Arm_L_Upper) R.Arm_L_Upper.rotation.x = (armSpread + armAsym) * 0.95;
+          if (R.Arm_R_Upper) R.Arm_R_Upper.rotation.x = -(armSpread - armAsym) * 0.95;
+          const foreBend = -(0.22 + armSpread * 0.20);
+          if (R.Arm_L_Fore) R.Arm_L_Fore.rotation.z = foreBend;
+          if (R.Arm_R_Fore) R.Arm_R_Fore.rotation.z = foreBend;
+          spk3D.tripoModel.position.y = 0.9 - thighBend * 0.30 + midAirTuck * 0.30;
+        }
 
         if (spk3D.shadowDisc) {
           const hAboveGround = Math.max(0, jumpY - (Math.abs(slideZ) > 0.3 ? 0.42 : 0));
