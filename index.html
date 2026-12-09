@@ -1124,7 +1124,7 @@
       lastActiveTrick: 'kickflip',
       blinkTimer: 2.2,
       blinkAmount: 0,
-      zoomDist: 3.1,
+      zoomDist: 3.9,
       slowMo: false,
       isGoofy: false,
       trickCount: 0,
@@ -1136,10 +1136,10 @@
       prevPointer: { x: 0, y: 0 },
       targetRot: { x: -0.04, y: 0 },
       currentRot: { x: -0.04, y: 0 },
-      targetCamPos: new THREE.Vector3(0, -0.15, 3.1),
-      targetLookAt: new THREE.Vector3(0, 0.25, 0),
-      currentLookAt: new THREE.Vector3(0, 0.25, 0),
-      targetFov: 55,
+      targetCamPos: new THREE.Vector3(0, -0.05, 3.9),
+      targetLookAt: new THREE.Vector3(0, 0.38, 0),
+      currentLookAt: new THREE.Vector3(0, 0.38, 0),
+      targetFov: 58,
       trickType: null,
       trickProgress: 0,
       startJumpY: 0,
@@ -1165,8 +1165,8 @@
           paper: 0xefede7,
           sparkle: 0x0b0b0a,
           curb: 0xd6d3cb,
-          grid: 0xc2bfb7,
-          plaza: 0xe6e3dc
+          grid: 0x232326,
+          plaza: 0x19191c
         };
       }
       return {
@@ -1174,8 +1174,8 @@
         paper: 0xefede7,
         sparkle: 0xb23a48,
         curb: 0xbfb7a3,
-        grid: 0xc4c1b9,
-        plaza: 0xd8d1bd
+        grid: 0x232326,
+        plaza: 0x19191c
       };
     }
 
@@ -1189,7 +1189,7 @@
         spk3D.envMaterials.plaza.color.setHex(c.plaza);
       }
       if (spk3D.scene && spk3D.scene.fog) {
-        spk3D.scene.fog.color.setHex(c.paper);
+        spk3D.scene.fog.color.setHex(0x101012); // arena fog stays dark in every theme
       }
       if (spk3D.shadowDisc) {
         spk3D.shadowDisc.material.color.setHex(c.ink);
@@ -1841,8 +1841,8 @@
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 100);
-      camera.position.set(0, 0.72, 4.55);
-      camera.lookAt(0, 0.28, 0);
+      camera.position.set(0, -0.05, 3.9);
+      camera.lookAt(0, 0.38, 0);
 
       const renderer = new THREE.WebGLRenderer({
         canvas,
@@ -1867,10 +1867,10 @@
       const colors = getThemeHexColors();
 
       // Blender Cycles 3-Point Studio Lighting with Soft Shadow Casting
-      const hemiLight = new THREE.HemisphereLight(0xfff9f0, 0x8a8175, 0.85);
+      const hemiLight = new THREE.HemisphereLight(0xfff9f0, 0x55504a, 0.62);
       scene.add(hemiLight);
 
-      const keyLight = new THREE.DirectionalLight(0xfff5e6, 1.35);
+      const keyLight = new THREE.DirectionalLight(0xfff5e6, 1.55);
       keyLight.position.set(3.8, 6.8, 4.8);
       keyLight.castShadow = true;
       keyLight.shadow.mapSize.width = 1024;
@@ -1889,7 +1889,7 @@
       fillLight.position.set(-5.0, 3.2, 4.0);
       scene.add(fillLight);
 
-      const rimLight = new THREE.DirectionalLight(0xffffff, 0.80);
+      const rimLight = new THREE.DirectionalLight(0xffffff, 1.05);
       rimLight.position.set(-2.2, 4.8, -5.2);
       scene.add(rimLight);
 
@@ -1908,7 +1908,8 @@
       const matCoping = new THREE.MeshStandardMaterial({ color: colors.ink, metalness: 0.78, roughness: 0.22 });
       spk3D.envMaterials = { plaza: matPlaza, curb: matCurb, grid: matGrid, coping: matCoping };
 
-      scene.fog = new THREE.FogExp2(colors.paper, 0.068);
+      scene.background = new THREE.Color(0x101012); // dark arena backdrop (Rev 5 grading)
+      scene.fog = new THREE.FogExp2(0x101012, 0.05);
 
       const plazaFloor = new THREE.Mesh(new THREE.CircleGeometry(6.5, 64), matPlaza);
       plazaFloor.rotation.x = -Math.PI / 2;
@@ -1921,14 +1922,12 @@
         const c = document.createElement('canvas');
         c.width = 512; c.height = 256;
         const g = c.getContext('2d');
-        g.fillStyle = '#2f3033'; g.fillRect(0, 0, 512, 256);
+        g.fillStyle = '#0e0e10'; g.fillRect(0, 0, 512, 256);
         for (let i = 0; i < 9000; i++) {
           const v = 30 + Math.floor(Math.random() * 60);
           g.fillStyle = `rgba(${v},${v},${v + 4},${0.25 + Math.random() * 0.4})`;
           g.fillRect(Math.random() * 512, Math.random() * 256, 1.6, 1.6);
         }
-        g.fillStyle = 'rgba(238,236,230,0.5)';
-        g.fillRect(0, 10, 512, 5); g.fillRect(0, 241, 512, 5);
         const t = new THREE.CanvasTexture(c);
         t.wrapS = t.wrapT = THREE.RepeatWrapping;
         t.repeat.set(2, 1);
@@ -1937,38 +1936,18 @@
       })();
       const asphalt = new THREE.Mesh(
         new THREE.BoxGeometry(7.4, 0.06, 3.4),
-        new THREE.MeshStandardMaterial({ map: asphaltTex, color: 0x8a8a8a, roughness: 0.98 })
+        new THREE.MeshStandardMaterial({ map: asphaltTex, color: 0xffffff, roughness: 0.98 })
       );
       asphalt.position.y = -0.028;
       asphalt.receiveShadow = true;
       trackGroup.add(asphalt);
 
-      const railLine = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.008, 0.025), matGrid);
-      trackGroup.add(railLine);
 
-      for (let i = -8; i <= 8; i++) {
-        const tie = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.008, 0.55), matGrid);
-        tie.position.set(i * 0.42, 0.001, 0);
-        trackGroup.add(tie);
-        spk3D.trackLines.push(tie);
-      }
-
-      const curbGroup = new THREE.Group();
-      curbGroup.position.set(0, 0.21, 0.95);
-      const curbBlock = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.40, 0.56), matCurb);
-      curbBlock.castShadow = true;
-      curbBlock.receiveShadow = true;
-      curbGroup.add(curbBlock);
-      const copingRail = new THREE.Mesh(new THREE.BoxGeometry(6.22, 0.04, 0.06), matCoping);
-      copingRail.position.set(0, 0.19, -0.26);
-      copingRail.castShadow = true;
-      curbGroup.add(copingRail);
-      trackGroup.add(curbGroup);
 
       /* SPK: steel grind rail, like the hero reference */
-      const matSteel = new THREE.MeshStandardMaterial({ color: 0x878d94, metalness: 0.9, roughness: 0.38 });
+      const matSteel = new THREE.MeshStandardMaterial({ color: 0xc02e43, metalness: 0.45, roughness: 0.34 }); // studio red, like the ramp icon
       const railGroup = new THREE.Group();
-      railGroup.position.set(0, 0, 0.58);
+      railGroup.position.set(0, 0, -0.58);
       const railTube = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 3.1, 20), matSteel);
       railTube.rotation.z = Math.PI / 2;
       railTube.position.y = 0.145;
@@ -2214,7 +2193,7 @@
 
       const skaterRoot = new THREE.Group();
       skaterRoot.position.y = -0.692;
-      skaterRoot.rotation.y = 0.24;
+      skaterRoot.rotation.y = 0;
       positionGroup.add(skaterRoot);
 
       const pelvisGroup = new THREE.Group();
@@ -2586,7 +2565,7 @@
       if (THREE.GLTFLoader) {
         new THREE.GLTFLoader().load('spk-skater.glb', (gltf) => {
           const tripoModel = gltf.scene;
-          tripoModel.rotation.y = -Math.PI / 2; // Tripo exports face +X; this rig faces +Z
+          tripoModel.rotation.y = Math.PI / 2; // model forward is -X in three.js space; +PI/2 turns his front to +Z (the camera)
           tripoModel.scale.set(1.8, 1.8, 1.8); // match the primitive skater's height
           tripoModel.position.y = 0.9; // GLB origin is at its centre; feet belong at the skaterRoot origin
           tripoModel.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
@@ -2810,23 +2789,23 @@
             if (t < 0.2) {
               const p = t / 0.2;
               jumpY = 0.42 + Math.sin(p * Math.PI) * 0.45;
-              slideZ = p * 0.68;
+              slideZ = p * -0.68;
               boardPitch = Math.sin(p * Math.PI * 2) * 0.28;
               crouchPose = 0.22;
               armSpread = 0.85;
             } else if (t < 0.8) {
               jumpY = 0.42 + Math.sin(elapsed * 44) * 0.012;
-              slideZ = 0.68;
+              slideZ = -0.68;
               crouchPose = 0.18;
               armSpread = 0.78;
               armAsym = Math.sin(elapsed * 16) * 0.24;
               if (Math.random() < 0.55) {
-                spawn3DSparks(2, new THREE.Vector3(0.35, -0.52, 0.68), true);
+                spawn3DSparks(2, new THREE.Vector3(0.35, -0.52, -0.60), true);
               }
             } else {
               const p = (t - 0.8) / 0.2;
               jumpY = 0.42 * (1 - p) + Math.sin(p * Math.PI) * 0.34;
-              slideZ = 0.68 * (1 - p);
+              slideZ = -0.68 * (1 - p);
               boardPitch = Math.sin(p * Math.PI) * -0.18;
               crouchPose = 0.24 * (1 - p);
             }
@@ -2834,14 +2813,14 @@
             if (t < 0.22) {
               const p = t / 0.22;
               jumpY = 0.44 + Math.sin(p * Math.PI) * 0.52;
-              slideZ = p * 0.66;
+              slideZ = p * -0.66;
               boardYaw = p * (Math.PI * 0.5);
               skaterYawExtra = boardYaw;
               torsoCounterYaw = -boardYaw * 0.55;
               armSpread = 0.92;
             } else if (t < 0.78) {
               jumpY = 0.44 + Math.sin(elapsed * 46) * 0.014;
-              slideZ = 0.66;
+              slideZ = -0.66;
               boardYaw = Math.PI * 0.5;
               skaterYawExtra = boardYaw;
               torsoCounterYaw = -boardYaw * 0.55;
@@ -2854,7 +2833,7 @@
             } else {
               const p = (t - 0.78) / 0.22;
               jumpY = 0.44 * (1 - p) + Math.sin(p * Math.PI) * 0.36;
-              slideZ = 0.66 * (1 - p);
+              slideZ = -0.66 * (1 - p);
               boardYaw = (1 - p) * (Math.PI * 0.5);
               skaterYawExtra = boardYaw;
               torsoCounterYaw = -boardYaw * 0.55;
@@ -2863,7 +2842,7 @@
             if (t < 0.24) {
               const p = t / 0.24;
               jumpY = 0.50 + Math.sin(p * Math.PI) * 0.56;
-              slideZ = p * 0.66;
+              slideZ = p * -0.66;
               boardYaw = p * (Math.PI * 0.5);
               boardPitch = p * -0.40;
               skaterYawExtra = boardYaw;
@@ -2872,7 +2851,7 @@
               armSpread = 0.95;
             } else if (t < 0.78) {
               jumpY = 0.50 + Math.sin(elapsed * 48) * 0.016;
-              slideZ = 0.66;
+              slideZ = -0.66;
               boardYaw = Math.PI * 0.5;
               boardPitch = -0.40;
               skaterYawExtra = boardYaw;
@@ -2881,12 +2860,12 @@
               crouchPose = 0.22;
               armSpread = 0.92;
               if (Math.random() < 0.75) {
-                spawn3DSparks(3, new THREE.Vector3(-0.18, -0.50, 0.68), true);
+                spawn3DSparks(3, new THREE.Vector3(-0.18, -0.50, -0.60), true);
               }
             } else {
               const p = (t - 0.78) / 0.22;
               jumpY = 0.50 * (1 - p) + Math.sin(p * Math.PI) * 0.38;
-              slideZ = 0.66 * (1 - p);
+              slideZ = -0.66 * (1 - p);
               boardYaw = (1 - p) * (Math.PI * 0.5);
               boardPitch = (1 - p) * -0.40;
               skaterYawExtra = boardYaw;
@@ -2949,8 +2928,7 @@
         boardPitchGroup.rotation.z = boardPitch;
         boardRollGroup.rotation.x = boardRoll;
 
-        const baseStanceYaw = spk3D.isGoofy ? -0.24 : 0.24;
-        skaterRoot.rotation.y = baseStanceYaw + skaterYawExtra;
+        skaterRoot.rotation.y = 0; // locked front-facing to the viewer in every state (Rev 5)
 
         pelvisGroup.position.y = 0.78 - totalCrouch * 0.24 + midAirTuck * 0.36;
         torsoGroup.rotation.y = torsoCounterYaw;
@@ -2977,7 +2955,7 @@
         spk3D.rightElbow.rotation.z = -0.28 - armSpread * 0.25;
 
         if (spk3D.shadowDisc) {
-          const hAboveGround = Math.max(0, jumpY - (slideZ > 0.3 ? 0.42 : 0));
+          const hAboveGround = Math.max(0, jumpY - (Math.abs(slideZ) > 0.3 ? 0.42 : 0));
           const shadowScale = Math.max(0.45, 1 - hAboveGround * 0.32);
           spk3D.shadowDisc.position.z = slideZ;
           spk3D.shadowDisc.position.y = slideZ > 0.3 ? groundY + 0.425 : groundY + 0.004;
@@ -3019,10 +2997,10 @@
 
       // Fisheye is the only camera mode. The world rotation is locked so the
       // character's front (+Z) faces the camera dead-on — never his back.
-      spk3D.targetCamPos.set(0, -0.15, 3.1);
-      spk3D.targetLookAt.set(0, 0.25, 0);
+      spk3D.targetCamPos.set(0, -0.05, 3.9);
+      spk3D.targetLookAt.set(0, 0.38, 0);
       spk3D.targetRot = { x: -0.04, y: 0 };
-      spk3D.targetFov = 55;
+      spk3D.targetFov = 58;
     }
 
     function setCharacterExpression(expr) {
