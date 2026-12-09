@@ -1902,7 +1902,7 @@
       trackGroup.position.y = groundY;
       worldGroup.add(trackGroup);
 
-      const matPlaza = new THREE.MeshStandardMaterial({ color: colors.plaza, roughness: 0.92 });
+      const matPlaza = new THREE.MeshStandardMaterial({ color: colors.plaza, roughness: 0.96, envMapIntensity: 0.15 });
       const matCurb = new THREE.MeshStandardMaterial({ color: colors.curb, roughness: 0.86 });
       const matGrid = new THREE.MeshBasicMaterial({ color: colors.grid });
       const matCoping = new THREE.MeshStandardMaterial({ color: colors.ink, metalness: 0.78, roughness: 0.22 });
@@ -1922,10 +1922,10 @@
         const c = document.createElement('canvas');
         c.width = 512; c.height = 256;
         const g = c.getContext('2d');
-        g.fillStyle = '#0e0e10'; g.fillRect(0, 0, 512, 256);
+        g.fillStyle = '#080809'; g.fillRect(0, 0, 512, 256);
         for (let i = 0; i < 9000; i++) {
-          const v = 30 + Math.floor(Math.random() * 60);
-          g.fillStyle = `rgba(${v},${v},${v + 4},${0.25 + Math.random() * 0.4})`;
+          const v = 10 + Math.floor(Math.random() * 22);
+          g.fillStyle = `rgba(${v},${v},${v + 4},${0.12 + Math.random() * 0.18})`;
           g.fillRect(Math.random() * 512, Math.random() * 256, 1.6, 1.6);
         }
         const t = new THREE.CanvasTexture(c);
@@ -1936,7 +1936,7 @@
       })();
       const asphalt = new THREE.Mesh(
         new THREE.BoxGeometry(7.4, 0.06, 3.4),
-        new THREE.MeshStandardMaterial({ map: asphaltTex, color: 0xffffff, roughness: 0.98 })
+        new THREE.MeshStandardMaterial({ map: asphaltTex, color: 0xffffff, roughness: 1.0, envMapIntensity: 0.10 })
       );
       asphalt.position.y = -0.028;
       asphalt.receiveShadow = true;
@@ -1945,7 +1945,7 @@
 
 
       /* SPK: steel grind rail, like the hero reference */
-      const matSteel = new THREE.MeshStandardMaterial({ color: 0xc02e43, metalness: 0.45, roughness: 0.34 }); // studio red, like the ramp icon
+      const matSteel = new THREE.MeshStandardMaterial({ color: 0xb01a30, metalness: 0.05, roughness: 0.42, envMapIntensity: 0.25 }); // studio red painted rail (Rev 5 fix)
       const railGroup = new THREE.Group();
       railGroup.position.set(0, 0, -0.58);
       const railTube = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 3.1, 20), matSteel);
@@ -2565,7 +2565,7 @@
       if (THREE.GLTFLoader) {
         new THREE.GLTFLoader().load('spk-skater.glb', (gltf) => {
           const tripoModel = gltf.scene;
-          tripoModel.rotation.y = Math.PI / 2; // model forward is -X in three.js space; +PI/2 turns his front to +Z (the camera)
+          tripoModel.rotation.y = -Math.PI / 2; // VERIFIED by direct render: -PI/2 = front (face) to camera, +PI/2 = back
           tripoModel.scale.set(1.8, 1.8, 1.8); // match the primitive skater's height
           tripoModel.position.y = 0.9; // GLB origin is at its centre; feet belong at the skaterRoot origin
           tripoModel.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
@@ -2644,8 +2644,7 @@
         if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
           spk3D.dragMoved = true;
         }
-        spk3D.targetRot.y += dx * 0.012;
-        spk3D.targetRot.x = Math.max(-0.45, Math.min(0.75, spk3D.targetRot.x + dy * 0.01));
+        // Rev 5 fix: view locked front-facing — drag does not rotate the world anymore
         spk3D.prevPointer = curr;
       };
 
