@@ -2596,25 +2596,6 @@
       spk3D.rightKnee = rightLegObj.knee;
       spk3D.leftAnkle = leftLegObj.ankle;
       spk3D.rightAnkle = rightLegObj.ankle;
-      // SPK: swap the primitive skater for the real Tripo MCP character model once it downloads.
-      // The primitive rig stays fully functional until the GLB arrives, and remains the fallback on error.
-      if (THREE.GLTFLoader) {
-        new THREE.GLTFLoader().load('spk-skater-rigged.glb', (gltf) => {
-          const tripoModel = gltf.scene;
-          tripoModel.rotation.y = -Math.PI / 2; // VERIFIED by direct render: -PI/2 = front (face) to camera, +PI/2 = back
-          tripoModel.scale.set(1.8, 1.8, 1.8); // match the primitive skater's height
-          tripoModel.position.y = 0.9; // rig root sits at feet level; feet belong at the skaterRoot origin
-          tripoModel.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
-          // SPK rig: Blender-segmented body parts, posed per trick in the animate loop.
-          const rigNodes = {};
-          tripoModel.traverse((n) => { if (n.name) rigNodes[n.name] = n; });
-          spk3D.rigNodes = rigNodes;
-          skaterRoot.add(tripoModel);
-          pelvisGroup.visible = false; // the whole primitive body hangs off pelvisGroup
-          spk3D.tripoModel = tripoModel;
-          console.info('SPK: Tripo character model loaded');
-        }, undefined, (err) => console.warn('SPK: Tripo model unavailable, keeping primitive skater', err));
-      }
       // SPK: swap the procedural board for the real Blender-modeled board (spk-board.glb).
       // The procedural board stays as the fallback until the GLB arrives.
       if (THREE.GLTFLoader) {
@@ -2649,11 +2630,20 @@
         }, undefined, (err) => console.warn('SPK: Blender board unavailable, keeping procedural board', err));
       }
 
-      // SPK PARK MODE: real skatepark asset + per-trick Blender-posed models (rendered in Colab).
-      // Once the park loads it replaces the procedural set and rig; procedural scene stays as fallback.
+      // SPK PARK MODE v2 (final revision): real skatepark + ONE roamer skater driven by an
+      // analog stick / WASD; trick poses appear at their park spots and he stays there.
+      // Procedural scene remains only as a fallback if the park fails to load.
       spk3D.parkTricks = {};
       spk3D.poseToken = 0;
       spk3D.parkReady = false;
+      spk3D.joy = { x: 0, y: 0 };
+      spk3D.keys = {};
+      spk3D.roamHeading = 0;
+      spk3D.poseActive = false;
+      spk3D.poseAnchorPos = null;
+      spk3D.followPos = new THREE.Vector3(0, -0.692, 0);
+      window.addEventListener('keydown', (e) => { spk3D.keys[e.key.toLowerCase()] = true; });
+      window.addEventListener('keyup', (e) => { spk3D.keys[e.key.toLowerCase()] = false; });
       if (THREE.GLTFLoader) {
         const parkLoader = new THREE.GLTFLoader();
         if (window.MeshoptDecoder) parkLoader.setMeshoptDecoder(window.MeshoptDecoder);
@@ -2667,17 +2657,17 @@
         parkLoader.load('spk-park.glb', (gltf) => {
           gltf.scene.traverse((n) => { if (n.isMesh) { n.receiveShadow = true; } });
           parkGroup.add(gltf.scene);
-          const idleGroup = new THREE.Group();
-          idleGroup.position.set(-2.6, 0.156, -0.6); // the Blender stage point, in park coordinates
-          parkGroup.add(idleGroup);
-          spk3D.idleGroup = idleGroup;
+          // The roamer: the clean character on the Blender board, free to roam the park.
+          const roamer = new THREE.Group();
+          roamer.position.set(-2.6, 0.156, -0.6);
+          parkGroup.add(roamer);
+          spk3D.roamer = roamer;
           parkLoader.load('spk-skater-clean.glb', (g2) => {
             const m = g2.scene;
-            m.rotation.y = -0.6;
             m.position.y = 0.5; // GLB origin is at body centre; feet belong on the ground
             m.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
-            idleGroup.add(m);
-          }, undefined, (err) => console.warn('SPK: idle character unavailable', err));
+            roamer.add(m);
+          }, undefined, (err) => console.warn('SPK: roamer character unavailable', err));
           parkLoader.load('spk-board.glb', (g3) => {
             const b = g3.scene;
             const bb = new THREE.Box3().setFromObject(b);
@@ -2686,15 +2676,40 @@
             b.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
             const wrap = new THREE.Group();
             wrap.add(b);
-            wrap.rotation.y = -0.6;
             wrap.position.y = 0.002;
-            idleGroup.add(wrap);
-          }, undefined, (err) => console.warn('SPK: idle board unavailable', err));
+            roamer.add(wrap);
+          }, undefined, (err) => console.warn('SPK: roamer board unavailable', err));
+          // Analog stick overlay (bottom-left of the stage)
+          const stageEl = document.getElementById('canvas-stage-wrapper');
+          if (stageEl) {
+            const joyBase = document.createElement('div');
+            joyBase.id = 'spk-joystick';
+            joyBase.style.cssText = 'position:absolute;left:14px;bottom:14px;width:104px;height:104px;border-radius:50%;background:rgba(10,10,12,0.35);border:1.5px solid rgba(255,255,255,0.4);touch-action:none;z-index:30;';
+            const joyKnob = document.createElement('div');
+            joyKnob.style.cssText = 'position:absolute;left:50%;top:50%;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.78);border:1.5px solid rgba(0,0,0,0.25);transform:translate(-50%,-50%);pointer-events:none;';
+            joyBase.appendChild(joyKnob);
+            stageEl.appendChild(joyBase);
+            let joyId = null;
+            const setJoy = (dx, dy) => {
+              const max = 34;
+              const len = Math.hypot(dx, dy) || 1;
+              const cl = Math.min(len, max);
+              const nx = dx / len, ny = dy / len;
+              joyKnob.style.transform = `translate(calc(-50% + ${nx * cl}px), calc(-50% + ${ny * cl}px))`;
+              spk3D.joy.x = (nx * cl) / max;
+              spk3D.joy.y = (ny * cl) / max;
+            };
+            joyBase.addEventListener('pointerdown', (e) => { e.stopPropagation(); joyId = e.pointerId; joyBase.setPointerCapture(joyId); const r = joyBase.getBoundingClientRect(); setJoy(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)); e.preventDefault(); });
+            joyBase.addEventListener('pointermove', (e) => { if (e.pointerId !== joyId) return; const r = joyBase.getBoundingClientRect(); setJoy(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)); });
+            const joyEnd = (e) => { if (e.pointerId !== joyId) return; joyId = null; spk3D.joy.x = 0; spk3D.joy.y = 0; joyKnob.style.transform = 'translate(-50%,-50%)'; };
+            joyBase.addEventListener('pointerup', joyEnd);
+            joyBase.addEventListener('pointercancel', joyEnd);
+          }
           parkGroup.visible = true;
           trackGroup.visible = false;
           positionGroup.visible = false;
           spk3D.parkReady = true;
-          console.info('SPK: park mode ready');
+          console.info('SPK: park mode ready (roamer)');
         }, undefined, (err) => console.warn('SPK: park unavailable, keeping procedural scene', err));
       }
 
@@ -2734,7 +2749,7 @@
           spk3D.dragMoved = true;
         }
         spk3D.targetRot.y += dx * 0.012;
-        spk3D.targetRot.x = Math.max(-0.45, Math.min(0.75, spk3D.targetRot.x + dy * 0.01));
+        spk3D.targetRot.x = Math.max(-0.28, Math.min(0.38, spk3D.targetRot.x + dy * 0.01)); // clamped: POV can no longer dive under the park/ground
         spk3D.prevPointer = curr;
       };
 
@@ -2797,6 +2812,44 @@
         spk3D.currentRot.y += (spk3D.targetRot.y - spk3D.currentRot.y) * 0.14;
         worldGroup.rotation.x = spk3D.currentRot.x;
         worldGroup.rotation.y = spk3D.currentRot.y;
+
+        // SPK roamer: analog stick / WASD drives the skater around the park; camera follows him.
+        if (spk3D.parkReady && spk3D.roamer) {
+          const r = spk3D.roamer;
+          if (!spk3D.poseActive) {
+            let mx = spk3D.joy.x, mz = spk3D.joy.y;
+            const k = spk3D.keys || {};
+            const ae = document.activeElement;
+            const typing = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA');
+            if (!typing) {
+              if (k['a'] || k['arrowleft']) mx -= 1;
+              if (k['d'] || k['arrowright']) mx += 1;
+              if (k['w'] || k['arrowup']) mz -= 1;
+              if (k['s'] || k['arrowdown']) mz += 1;
+            }
+            const ml = Math.hypot(mx, mz);
+            if (ml > 0.12) {
+              const nx = mx / Math.max(1, ml), nz = mz / Math.max(1, ml);
+              const speed = 2.3 * Math.min(1, ml);
+              r.position.x = Math.max(-14.5, Math.min(4.5, r.position.x + nx * speed * dt));
+              r.position.z = Math.max(-8.6, Math.min(8.6, r.position.z + nz * speed * dt));
+              const targetHeading = Math.atan2(-nz, nx);
+              let dh = targetHeading - spk3D.roamHeading;
+              while (dh > Math.PI) dh -= Math.PI * 2;
+              while (dh < -Math.PI) dh += Math.PI * 2;
+              spk3D.roamHeading += dh * Math.min(1, dt * 10);
+              r.rotation.y = spk3D.roamHeading;
+              r.position.y = 0.156 + Math.abs(Math.sin(elapsed * 9)) * 0.008; // rolling bob
+            } else {
+              r.position.y = 0.156;
+            }
+          }
+          const wp = new THREE.Vector3();
+          if (spk3D.poseActive && spk3D.poseAnchorPos) wp.copy(spk3D.poseAnchorPos); else r.getWorldPosition(wp);
+          spk3D.followPos.lerp(wp, 0.08);
+          spk3D.targetLookAt.copy(spk3D.followPos).add(new THREE.Vector3(0, 0.55, 0));
+          spk3D.targetCamPos.copy(spk3D.followPos).add(new THREE.Vector3(0, 0.5, 3.9));
+        }
 
         camera.position.lerp(spk3D.targetCamPos, 0.12);
         spk3D.currentLookAt.lerp(spk3D.targetLookAt, 0.12);
@@ -3161,10 +3214,26 @@
 
 
 
+    const TRICK_ANCHORS = {
+      ollie: [-2.6, -0.6, 0], kickflip: [-2.6, -0.6, 0], heelflip: [-2.6, -0.6, 0],
+      doubleflip: [-2.6, -0.6, 0], shuvit: [-2.6, -0.6, 0], treflip: [-2.6, -0.6, 0],
+      hardflip: [-2.6, -0.6, 0], impossible: [-2.6, -0.6, 0], manual: [-2.6, -0.6, 0],
+      grind: [-3.2, 2.5, 0], boardslide: [-3.0, -1.4, 0], noseblunt: [-5.85, -1.6, Math.PI]
+    };
+
     function showBlenderPose(key) {
       if (!spk3D.parkReady || !spk3D.parkGroup || !spk3D.parkLoader) return;
       const token = ++spk3D.poseToken;
-      if (spk3D.idleGroup) spk3D.idleGroup.visible = false;
+      const A = TRICK_ANCHORS[key] || TRICK_ANCHORS.ollie;
+      if (spk3D.roamer) {
+        spk3D.roamer.position.set(A[0], 0.156, A[1]);
+        spk3D.roamHeading = A[2];
+        spk3D.roamer.rotation.y = A[2];
+        spk3D.roamer.visible = false;
+        spk3D.roamer.updateWorldMatrix(true, false);
+        spk3D.poseAnchorPos = spk3D.roamer.getWorldPosition(new THREE.Vector3());
+      }
+      spk3D.poseActive = true;
       Object.keys(spk3D.parkTricks).forEach((k) => { spk3D.parkTricks[k].visible = false; });
       const show = (grp) => { if (token === spk3D.poseToken) grp.visible = true; };
       if (spk3D.parkTricks[key]) {
@@ -3183,7 +3252,8 @@
       setTimeout(() => {
         if (token !== spk3D.poseToken) return;
         Object.keys(spk3D.parkTricks).forEach((k) => { spk3D.parkTricks[k].visible = false; });
-        if (spk3D.idleGroup) spk3D.idleGroup.visible = true;
+        spk3D.poseActive = false;
+        if (spk3D.roamer) spk3D.roamer.visible = true;
       }, holdMs);
     }
 
