@@ -291,7 +291,7 @@
       <nav class="hidden lg:flex items-center gap-6 text-xs font-medium tracking-tight">
         <a href="#overview" class="hover:underline underline-offset-4" data-i18n="nav_overview">01/OVERVIEW</a>
         <a href="#focus" class="hover:underline underline-offset-4" data-i18n="nav_focus">02/STACK [5]</a>
-        <a href="#doors" class="hover:underline underline-offset-4" data-i18n="nav_doors">03/DOORS [11]</a>
+        <a href="#doors" class="hover:underline underline-offset-4" data-i18n="nav_doors">03/DOORS [9]</a>
         <a href="#works" class="hover:underline underline-offset-4" data-i18n="nav_works">04/WORKS [5]</a>
         <a href="#operator" class="hover:underline underline-offset-4" data-i18n="nav_operator">05/OPERATOR</a>
       </nav>
@@ -319,7 +319,7 @@
       <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
         <a href="#overview" onclick="toggleMobileDrawer()" class="p-2.5 border spk-hairline rounded-xl">✦ 01 / OVERVIEW</a>
         <a href="#focus" onclick="toggleMobileDrawer()" class="p-2.5 border spk-hairline rounded-xl">◎ 02 / STACK [5]</a>
-        <a href="#doors" onclick="toggleMobileDrawer()" class="p-2.5 border spk-hairline rounded-xl">⌘ 03 / DOORS [11]</a>
+        <a href="#doors" onclick="toggleMobileDrawer()" class="p-2.5 border spk-hairline rounded-xl">⌘ 03 / DOORS [9]</a>
         <a href="#works" onclick="toggleMobileDrawer()" class="p-2.5 border spk-hairline rounded-xl">◇ 04 / WORKS [5]</a>
         <a href="#operator" onclick="toggleMobileDrawer()" class="p-2.5 border spk-hairline rounded-xl col-span-2">◉ 05 / OPERATOR</a>
       </div>
@@ -379,29 +379,12 @@
             Dari pinggir kasur yang sama: onchain, web3, skate, AI, dan tidur sebagai bagian dari stack.
           </p>
 
-          <!-- Interactive 5-Pillar Tagline Filter Pills -->
-          <div class="space-y-2.5">
-            <div class="text-[11px] uppercase tracking-widest spk-muted" data-i18n="pillar_prompt">
-              PILIH LAPISAN STACK (5 FOCUS AREAS · ONE STACK):
-            </div>
-            <div class="flex flex-wrap items-center gap-2" id="hero-pillar-pills">
-              <button type="button" onclick="selectHeroPillar('onchain')" data-pillar="onchain" class="px-3.5 py-1.5 rounded-full text-xs font-semibold spk-pill-solid cursor-pointer transition-colors">onchain</button>
-              <button type="button" onclick="selectHeroPillar('web3')" data-pillar="web3" class="px-3.5 py-1.5 rounded-full text-xs font-semibold spk-pill-outline cursor-pointer transition-colors">web3</button>
-              <button type="button" onclick="selectHeroPillar('skate')" data-pillar="skate" class="px-3.5 py-1.5 rounded-full text-xs font-semibold spk-pill-outline cursor-pointer transition-colors">skate</button>
-              <button type="button" onclick="selectHeroPillar('ai')" data-pillar="ai" class="px-3.5 py-1.5 rounded-full text-xs font-semibold spk-pill-outline cursor-pointer transition-colors">AI</button>
-              <button type="button" onclick="selectHeroPillar('sleep')" data-pillar="sleep" class="px-3.5 py-1.5 rounded-full text-xs font-semibold spk-pill-outline cursor-pointer transition-colors">sleep</button>
-            </div>
-            <div id="hero-pillar-readout" class="p-4 rounded-2xl border-[1.5px] spk-border text-xs sm:text-sm leading-relaxed">
-              <span class="font-bold uppercase">01 / ONCHAIN —</span>
-              <span id="hero-pillar-desc">Catatan, tanda terima (receipts), dan hal-hal yang tidak boleh bisa diedit setelah dipublikasikan.</span>
-            </div>
-          </div>
 
           <!-- Primary CTA Row & Key Metrics -->
           <div class="pt-1 flex flex-wrap items-center justify-between gap-4 border-t spk-hairline">
             <div class="flex flex-wrap items-center gap-3 pt-4">
               <a href="#doors" class="px-5 py-3 rounded-full text-xs sm:text-sm font-bold spk-pill-solid inline-flex items-center gap-2" data-i18n="cta_doors">
-                Lihat 11 pintu masuk ↓
+                Lihat 9 pintu masuk ↓
               </a>
               <a href="#works" class="px-5 py-3 rounded-full text-xs sm:text-sm font-bold spk-pill-outline inline-flex items-center gap-2" data-i18n="cta_works">
                 5 karya terpilih
@@ -416,7 +399,7 @@
               <div class="h-7 w-[1px] bg-current opacity-20"></div>
               <div>
                 <div class="spk-muted">PINTU</div>
-                <div class="font-display text-xl">11</div>
+                <div class="font-display text-xl">9</div>
               </div>
               <div class="h-7 w-[1px] bg-current opacity-20"></div>
               <div>
@@ -567,17 +550,17 @@
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8">
         <div>
           <div class="text-xs font-semibold uppercase tracking-widest spk-muted mb-2">
-            <span class="spk-sparkle">✦</span> 11 DOORS · EVERY DOOR IN
+            <span class="spk-sparkle">✦</span> 9 DOORS · EVERY DOOR IN
           </div>
-          <h2 class="spk-wordmark text-4xl sm:text-6xl" data-i18n="doors_heading">11 PINTU MASUK</h2>
+          <h2 class="spk-wordmark text-4xl sm:text-6xl" data-i18n="doors_heading">9 PINTU MASUK</h2>
         </div>
 
         <!-- Category Filters + Live Search -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <div class="flex flex-wrap gap-1.5 text-xs font-semibold" id="door-filter-pills">
-            <button type="button" onclick="setDoorFilter('all')" data-filter="all" class="px-3 py-1.5 rounded-full spk-pill-solid cursor-pointer">ALL [11]</button>
-            <button type="button" onclick="setDoorFilter('social')" data-filter="social" class="px-3 py-1.5 rounded-full spk-pill-outline cursor-pointer">SOCIAL [3]</button>
-            <button type="button" onclick="setDoorFilter('code')" data-filter="code" class="px-3 py-1.5 rounded-full spk-pill-outline cursor-pointer">CODE &amp; DIRECT [2]</button>
+            <button type="button" onclick="setDoorFilter('all')" data-filter="all" class="px-3 py-1.5 rounded-full spk-pill-solid cursor-pointer">ALL [9]</button>
+            <button type="button" onclick="setDoorFilter('social')" data-filter="social" class="px-3 py-1.5 rounded-full spk-pill-outline cursor-pointer">SOCIAL [2]</button>
+            <button type="button" onclick="setDoorFilter('code')" data-filter="code" class="px-3 py-1.5 rounded-full spk-pill-outline cursor-pointer">CODE &amp; DIRECT [1]</button>
             <button type="button" onclick="setDoorFilter('shop')" data-filter="shop" class="px-3 py-1.5 rounded-full spk-pill-outline cursor-pointer">SHOP &amp; STOCK [6]</button>
           </div>
 
@@ -797,17 +780,6 @@
         },
         {
           cat: 'social',
-          name: 'Shopee Video / Studio Pinggir Kasur',
-          desc_id: 'Video Shopee Studio — tonton & belanja langsung dari videonya.',
-          desc_en: 'Studio Shopee Video — watch & shop straight from the video.',
-          handle: 'SHOPEE VIDEO',
-          action_id: 'Tonton ↗',
-          action_en: 'Watch ↗',
-          url: 'https://id.shp.ee/onsdjsg5?fromSource=copy_link&smtt=0.0.9',
-          active: true
-        },
-        {
-          cat: 'social',
           name: 'Facebook / Studio Pinggir Kasur',
           desc_id: 'Reels & cross-post dari jadwal tayang YouTube.',
           desc_en: 'Reels & cross-posts from the YouTube slate.',
@@ -815,18 +787,6 @@
           action_id: 'Follow ↗',
           action_en: 'Follow ↗',
           url: 'https://www.facebook.com/studiopinggirkasur',
-          active: true
-        },
-        {
-          cat: 'code',
-          name: 'Email / Studio',
-          desc_id: 'Bisnis, kolaborasi, dan pertanyaan proyek — langsung ke inbox studio.',
-          desc_en: 'Business, collabs, and project inquiries — straight to the studio inbox.',
-          handle: 'onarrism@gmail.com',
-          action_id: 'Write ↗',
-          action_en: 'Write ↗',
-          url: 'mailto:onarrism@gmail.com',
-          copyable: 'onarrism@gmail.com',
           active: true
         },
         {
@@ -3200,8 +3160,8 @@
           en: 'SELECT STACK LAYER (5 FOCUS AREAS · ONE STACK):'
         },
         cta_doors: {
-          id: 'Lihat 11 pintu masuk ↓',
-          en: 'See the 11 doors ↓'
+          id: 'Lihat 9 pintu masuk ↓',
+          en: 'See the 9 doors ↓'
         },
         cta_works: {
           id: '5 karya terpilih',
@@ -3216,8 +3176,8 @@
           en: 'Click each layer to inspect the daily operating architecture from the edge of the bed.'
         },
         doors_heading: {
-          id: '11 PINTU MASUK',
-          en: '11 DOORS · EVERY DOOR IN'
+          id: '9 PINTU MASUK',
+          en: '9 DOORS · EVERY DOOR IN'
         },
         spkai_desc: {
           id: 'Credit dashboard untuk SPK AI: harga live per 1M token, daftar model, dan cek balance/pemakaian menggunakan API key sendiri.',
