@@ -16,6 +16,7 @@
 
   <!-- Three.js WebGL Engine -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="meshopt_decoder.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 
   <style>
@@ -2648,6 +2649,55 @@
         }, undefined, (err) => console.warn('SPK: Blender board unavailable, keeping procedural board', err));
       }
 
+      // SPK PARK MODE: real skatepark asset + per-trick Blender-posed models (rendered in Colab).
+      // Once the park loads it replaces the procedural set and rig; procedural scene stays as fallback.
+      spk3D.parkTricks = {};
+      spk3D.poseToken = 0;
+      spk3D.parkReady = false;
+      if (THREE.GLTFLoader) {
+        const parkLoader = new THREE.GLTFLoader();
+        if (window.MeshoptDecoder) parkLoader.setMeshoptDecoder(window.MeshoptDecoder);
+        spk3D.parkLoader = parkLoader;
+        const parkGroup = new THREE.Group();
+        parkGroup.scale.set(1.8, 1.8, 1.8);
+        parkGroup.position.set(4.68, -0.973, 1.08); // park stage point -> scene origin, park ground -> feet level
+        parkGroup.visible = false;
+        worldGroup.add(parkGroup);
+        spk3D.parkGroup = parkGroup;
+        parkLoader.load('spk-park.glb', (gltf) => {
+          gltf.scene.traverse((n) => { if (n.isMesh) { n.receiveShadow = true; } });
+          parkGroup.add(gltf.scene);
+          const idleGroup = new THREE.Group();
+          idleGroup.position.set(-2.6, 0.156, -0.6); // the Blender stage point, in park coordinates
+          parkGroup.add(idleGroup);
+          spk3D.idleGroup = idleGroup;
+          parkLoader.load('spk-skater-clean.glb', (g2) => {
+            const m = g2.scene;
+            m.rotation.y = -0.6;
+            m.position.y = 0.5; // GLB origin is at body centre; feet belong on the ground
+            m.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
+            idleGroup.add(m);
+          }, undefined, (err) => console.warn('SPK: idle character unavailable', err));
+          parkLoader.load('spk-board.glb', (g3) => {
+            const b = g3.scene;
+            const bb = new THREE.Box3().setFromObject(b);
+            const c = bb.getCenter(new THREE.Vector3());
+            b.position.set(-c.x, -bb.min.y, -c.z);
+            b.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
+            const wrap = new THREE.Group();
+            wrap.add(b);
+            wrap.rotation.y = -0.6;
+            wrap.position.y = 0.002;
+            idleGroup.add(wrap);
+          }, undefined, (err) => console.warn('SPK: idle board unavailable', err));
+          parkGroup.visible = true;
+          trackGroup.visible = false;
+          positionGroup.visible = false;
+          spk3D.parkReady = true;
+          console.info('SPK: park mode ready');
+        }, undefined, (err) => console.warn('SPK: park unavailable, keeping procedural scene', err));
+      }
+
       spk3D.clayMaterial = new THREE.MeshStandardMaterial({
         color: 0xd9d4ca,
         roughness: 0.42,
@@ -3111,6 +3161,32 @@
 
 
 
+    function showBlenderPose(key) {
+      if (!spk3D.parkReady || !spk3D.parkGroup || !spk3D.parkLoader) return;
+      const token = ++spk3D.poseToken;
+      if (spk3D.idleGroup) spk3D.idleGroup.visible = false;
+      Object.keys(spk3D.parkTricks).forEach((k) => { spk3D.parkTricks[k].visible = false; });
+      const show = (grp) => { if (token === spk3D.poseToken) grp.visible = true; };
+      if (spk3D.parkTricks[key]) {
+        show(spk3D.parkTricks[key]);
+      } else {
+        spk3D.parkLoader.load('trick_' + key + '.glb', (gltf) => {
+          const grp = gltf.scene;
+          grp.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
+          grp.visible = false;
+          spk3D.parkGroup.add(grp);
+          spk3D.parkTricks[key] = grp;
+          show(grp);
+        }, undefined, (err) => console.warn('SPK: trick model unavailable', key, err));
+      }
+      const holdMs = spk3D.slowMo ? 4200 : 2100;
+      setTimeout(() => {
+        if (token !== spk3D.poseToken) return;
+        Object.keys(spk3D.parkTricks).forEach((k) => { spk3D.parkTricks[k].visible = false; });
+        if (spk3D.idleGroup) spk3D.idleGroup.visible = true;
+      }, holdMs);
+    }
+
     function triggerSkateTrick(trickKey, fromQueue = false) {
       const cfg = SKATE_TRICKS[trickKey] ? trickKey : 'ollie';
       const meta = SKATE_TRICKS[cfg];
@@ -3125,6 +3201,7 @@
       highlightActiveTrickButton(cfg);
       incrementTrickCounter(meta.label);
       spawn3DSparks(meta.sparks, new THREE.Vector3(0, -0.65, 0), meta.isRedSpark);
+      showBlenderPose(cfg);
     }
 
     function triggerRandomLine() {
